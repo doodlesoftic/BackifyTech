@@ -6,9 +6,9 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0B1B2E] text-slate-300">
       <div className="mx-auto max-w-[1366px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-12">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-4 max-w-xs">
             <Wordmark dark />
             <p className="text-sm leading-relaxed text-slate-300">
               {SITE_INFO.description}
