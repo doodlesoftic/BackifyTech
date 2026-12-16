@@ -16,6 +16,7 @@
 }
 
 @theme inline {
+  --breakpoint-desk: 90rem;
   --color-navy: var(--navy);
   --color-body: var(--body);
   --color-mint: var(--mint);
@@ -38,7 +39,6 @@ body {
   color: var(--body);
   font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
 .brand-gradient-text {
