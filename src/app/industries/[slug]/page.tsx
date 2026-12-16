@@ -39,7 +39,7 @@ export default async function IndustryDetailPage({
   return (
     <>
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -75,7 +75,7 @@ export default async function IndustryDetailPage({
       </section>
 
       <section className="bg-[#F6F8FA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="card-surface p-6 sm:p-10">
             <h2 className="text-2xl font-bold text-[#0B1B2E]">
               {industry.slug === "agencies" ? "What we can take on" : "Journeys"}

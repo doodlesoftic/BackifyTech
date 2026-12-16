@@ -22,7 +22,7 @@ export function WhatYouCanDoSection() {
 
   return (
     <section className="bg-[#F6F8FA] py-16 lg:py-28">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-sm font-bold text-[#0F7A5A]">
             {whatYouCanDo.number}
@@ -160,7 +160,7 @@ export function HowItWorksSection() {
 
   return (
     <section ref={sectionRef} className="bg-[#0B1B2E] py-16 lg:py-28 text-white">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-sm font-bold text-[#29D7A3]">
             {howItWorks.number}

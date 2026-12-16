@@ -19,7 +19,7 @@ export function DemoBanner({
 }: DemoBannerProps) {
   return (
     <section className="py-16 lg:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="animate-gradient-drift relative overflow-hidden rounded-2xl border border-[#E6ECF2] bg-gradient-to-br from-[#EEFBF7] via-white to-[#EFF8FE] p-8 shadow-[0_12px_32px_rgba(11,27,46,0.07)] sm:p-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className={showImage ? "lg:col-span-7" : "lg:col-span-12 text-center"}>

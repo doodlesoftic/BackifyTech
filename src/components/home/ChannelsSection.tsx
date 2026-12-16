@@ -204,7 +204,7 @@ export function ChannelsSection() {
 
   return (
     <section className="bg-white py-16 lg:py-28">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-sm font-bold text-[#0F7A5A]">
             {channelsSection.number}

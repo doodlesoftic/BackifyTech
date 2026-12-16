@@ -17,7 +17,7 @@ export default function ServicesPage() {
   return (
     <>
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
 
           <div className="max-w-3xl">
@@ -68,7 +68,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-[#F6F8FA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <span className="text-sm font-bold text-[#0F7A5A]">02.</span>
           <h2 className="mt-2 text-2xl font-bold text-[#0B1B2E] sm:text-3xl">
             Which channel for which job

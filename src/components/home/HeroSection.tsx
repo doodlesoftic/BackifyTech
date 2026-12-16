@@ -40,9 +40,9 @@ export function HeroSection() {
         style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
       />
 
-      <div className="relative mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Centered Header Content */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-[#29D7A3] backdrop-blur-sm">
             <span className="h-2 w-2 rounded-full bg-[#29D7A3]" />
             {hero.eyebrow}

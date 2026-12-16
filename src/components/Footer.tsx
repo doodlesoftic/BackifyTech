@@ -5,7 +5,7 @@ import { CHANNELS, INDUSTRIES, SITE_INFO } from "@/data/site";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0B1B2E] text-slate-300">
-      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
