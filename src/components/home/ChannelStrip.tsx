@@ -44,62 +44,32 @@ export function ChannelStrip() {
 
   return (
     <section
-      aria-label="Platforms and trusted clients"
-      className="border-y border-[#E6ECF2] bg-[#F6F8FA] py-14 lg:py-20 overflow-hidden"
+      aria-label="Trusted clients and platforms"
+      className="border-b border-[#E6ECF2] bg-white py-14 lg:py-20 overflow-hidden"
     >
+      {/* Top: Trusted Clients */}
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#E6ECF2] bg-white px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B1B2E] shadow-xs">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#E6ECF2] bg-[#F6F8FA] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B1B2E]">
           <Star className="h-3.5 w-3.5 fill-[#29D7A3] text-[#29D7A3]" />
           <span>Trusted by fast-growing brands</span>
         </div>
 
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#0B1B2E] sm:text-3xl">
-          Automating Conversations with Global Scale
-        </h2>
-      </div>
-
-      {/* Row 1: Platforms & Integrations */}
-      <div className="mt-8 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-4">
-          {platforms.map((item, idx) => (
-            <div
-              key={`${item.name}-${idx}`}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border border-[#E6ECF2] bg-white px-5 py-3 shadow-xs"
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F6F8FA] border border-[#E6ECF2]">
-                <PlatformIcon type={item.type} />
-              </div>
-              <div className="text-left">
-                <p className="text-sm font-bold text-[#0B1B2E] whitespace-nowrap">
-                  {item.name}
-                </p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5A6E] whitespace-nowrap">
-                  {item.sub}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Trusted Clients Subheading */}
-      <div className="mx-auto mt-12 max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
-        <h3 className="text-xl font-bold text-[#0B1B2E] sm:text-2xl">
+        <h2 className="mt-4 text-xl font-bold text-[#0B1B2E] sm:text-2xl">
           Trusted by{" "}
           <span className="brand-gradient-text">leading teams &amp; businesses</span>
-        </h3>
+        </h2>
         <p className="mt-1.5 text-sm text-[#4A5A6E]">
           Powering customer conversations across retail, clinics, hospitality and agencies.
         </p>
       </div>
 
-      {/* Row 2: Dummy Client Logos */}
+      {/* Row 1: Client Logos */}
       <div className="mt-6 overflow-hidden">
         <div className="animate-marquee flex items-center gap-4 [animation-duration:34s]">
           {clients.map((client, idx) => (
             <div
               key={`${client.name}-${idx}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-full border border-[#E6ECF2] bg-white px-5 py-2.5 shadow-xs"
+              className="flex shrink-0 items-center gap-2.5 rounded-full border border-[#E6ECF2] bg-[#F6F8FA] px-5 py-2.5"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -121,6 +91,37 @@ export function ChannelStrip() {
               <span className="text-sm font-bold tracking-tight text-[#0B1B2E] whitespace-nowrap">
                 {client.name}
               </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom: Platforms & Integrations */}
+      <div className="mx-auto mt-14 max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+        <h3 className="text-2xl font-bold tracking-tight text-[#0B1B2E] sm:text-3xl">
+          Automating Conversations with Global Scale
+        </h3>
+      </div>
+
+      {/* Row 2: Platforms & Integrations */}
+      <div className="mt-8 overflow-hidden">
+        <div className="animate-marquee flex items-center gap-4">
+          {platforms.map((item, idx) => (
+            <div
+              key={`${item.name}-${idx}`}
+              className="flex shrink-0 items-center gap-3 rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] px-5 py-3"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E6ECF2]">
+                <PlatformIcon type={item.type} />
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-bold text-[#0B1B2E] whitespace-nowrap">
+                  {item.name}
+                </p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5A6E] whitespace-nowrap">
+                  {item.sub}
+                </p>
+              </div>
             </div>
           ))}
         </div>
