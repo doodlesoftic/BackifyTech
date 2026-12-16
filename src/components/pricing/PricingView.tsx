@@ -10,56 +10,72 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 const PLANS = [
   {
     name: "Starter",
-    badge: "Setup Guidance",
-    desc: "For teams starting on one channel with basic automated flows and a shared inbox.",
-    scopeA: { val: "1 Channel", label: "Single Entry" },
-    scopeB: { val: "Basic", label: "Automated Flows" },
-    channels: ["WhatsApp"],
-    channelNote: "Start with the channel your customers use most.",
+    badge: "Free Onboarding Support",
+    desc: "Perfect for emerging brands scaling their first conversational channels.",
+    monthlyPrice: 35,
+    annualPrice: 29,
+    annualTotal: 348,
+    annualSave: 72,
+    scopeA: { val: "1", label: "Workspace" },
+    scopeB: { val: "10,000", label: "Subscribers" },
+    channels: ["WhatsApp", "Instagram", "Facebook"],
+    channelNote: "Unified omnichannel inbox across WhatsApp, Instagram, and Facebook.",
     featuresTitle: "INCLUDED IN STARTER",
     features: [
-      "Official business profile & sender setup",
-      "Message templates written for approval",
-      "Basic FAQ & lead qualification flows",
-      "Shared team inbox for replies",
-      "Opt-in & consent record guidance",
+      "0% markup on Meta official fees",
+      "No-code drag & drop bot builder",
+      "50 chatbot automation flows",
+      "Omnichannel inbox (WA, IG, FB)",
+      "Built-in CRM & contact sync",
+      "Send bulk broadcast campaigns",
+      "Automated drip sequences",
     ],
     featured: false,
   },
   {
     name: "Growth",
-    badge: "Integration Planning",
-    desc: "Everything growing teams need for multi-channel campaigns and store/CRM sync.",
-    scopeA: { val: "Up to 3", label: "Channels" },
-    scopeB: { val: "Campaigns", label: "Triggered Journeys" },
+    badge: "Free Onboarding Support",
+    desc: "Everything growing teams need to automate high-volume commerce.",
+    monthlyPrice: 99,
+    annualPrice: 79,
+    annualTotal: 948,
+    annualSave: 192,
+    scopeA: { val: "5", label: "Workspaces" },
+    scopeB: { val: "100,000", label: "Subscribers" },
     channels: ["WhatsApp", "Instagram", "Facebook"],
-    channelNote: "One unified inbox across WhatsApp, Instagram, and Facebook.",
+    channelNote: "One unified inbox for WhatsApp, Instagram, and Facebook.",
     featuresTitle: "EVERYTHING IN STARTER, PLUS",
     features: [
-      "Segmented broadcasts & follow-up sequences",
-      "Comment-to-DM & story reply automation",
-      "Click-to-Chat ad qualification flows",
-      "Abandoned cart & booking reminders",
-      "Store, spreadsheet, or CRM integration planning",
-      "Regular performance & flow review",
+      "High-speed message broadcasting",
+      "Unlimited chatbots & flow automation",
+      "Appointment & calendar booking system",
+      "Custom AI model integration",
+      "Developer API access & webhooks",
+      "Advanced multi-agent live routing",
+      "Automated abandoned cart reminders",
     ],
     featured: true,
   },
   {
     name: "Scale",
-    badge: "Priority Support",
-    desc: "Built for multi-channel teams and agencies needing custom flows and integrations.",
-    scopeA: { val: "All 6", label: "Channels" },
-    scopeB: { val: "Custom", label: "Flows & APIs" },
+    badge: "AI Solution Engineer Support",
+    desc: "Built for large teams and custom workflows requiring bespoke SLA & infrastructure.",
+    monthlyPrice: 499,
+    annualPrice: 399,
+    annualTotal: 4788,
+    annualSave: 1200,
+    scopeA: { val: "Up to 25", label: "Workspaces" },
+    scopeB: { val: "Unlimited", label: "Subscribers & Contacts" },
     channels: ["WhatsApp", "Instagram", "Facebook", "RCS", "SMS", "AI Voice Call"],
-    channelNote: "Unified omnichannel inbox & automation across all 6 channels.",
+    channelNote: "Unified omnichannel inbox & AI automation across all 6 channels.",
     featuresTitle: "EVERYTHING IN GROWTH, PLUS",
     features: [
-      "Official RCS rich cards & SMS DLT support",
-      "AI Voice Call agent with human handover",
-      "Custom webhook & CRM/ERP integrations",
-      "Multi-agent routing & team permissions",
-      "Priority support terms agreed in writing",
+      "Official RCS & bulk SMS gateway integration",
+      "AI Voice Call agent with inbound/outbound calling",
+      "Custom AI training on company docs",
+      "Priority Meta Cloud API escalations",
+      "Custom CRM & ERP integrations",
+      "Dedicated account manager & SLA",
     ],
     featured: false,
   },
@@ -161,9 +177,25 @@ export function PricingView() {
 
                 <p className="mt-3 text-sm leading-relaxed text-[#4A5A6E]">{plan.desc}</p>
 
-                <div className="mt-5 rounded-xl bg-[#F6F8FA] px-4 py-3 text-xs text-[#4A5A6E]">
-                  <span className="font-bold text-[#0B1B2E]">Custom Quote</span> &bull;{" "}
-                  {billing === "annual" ? "Annual billing" : "Monthly billing"}
+                <div className="mt-5">
+                  <div className="flex items-baseline gap-1">
+                    <span className="tabular-nums text-4xl font-bold text-[#0B1B2E]">
+                      ${billing === "annual" ? plan.annualPrice : plan.monthlyPrice}
+                    </span>
+                    <span className="text-sm text-[#4A5A6E]">/ month</span>
+                  </div>
+                  <p className="mt-1 text-xs text-[#4A5A6E]">
+                    {billing === "annual" ? (
+                      <>
+                        Billed annually (${plan.annualTotal.toLocaleString()}/yr) &bull;{" "}
+                        <span className="font-semibold text-[#0F7A5A]">
+                          Save ${plan.annualSave}/yr
+                        </span>
+                      </>
+                    ) : (
+                      "Billed monthly"
+                    )}
+                  </p>
                 </div>
 
                 <Link
