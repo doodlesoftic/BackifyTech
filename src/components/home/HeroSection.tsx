@@ -6,9 +6,12 @@ import { CheckCheck, ArrowRight, Sparkles } from "lucide-react";
 import { HOME_CONTENT } from "@/data/home";
 import { ChannelIcon } from "@/components/ChannelIcon";
 
+const HERO_CHANNELS = ["WhatsApp", "Instagram", "Facebook"] as const;
+
 export function HeroSection() {
   const { hero } = HOME_CONTENT;
   const [step, setStep] = useState(0);
+  const [channelIdx, setChannelIdx] = useState(0);
 
   useEffect(() => {
     const prefersReduced =
@@ -21,15 +24,31 @@ export function HeroSection() {
     const t1 = setTimeout(() => setStep(1), 400);
     const t2 = setTimeout(() => setStep(2), 1000);
     const t3 = setTimeout(() => setStep(3), 1600);
+    const cycle = setInterval(() => {
+      setChannelIdx((prev) => (prev + 1) % HERO_CHANNELS.length);
+    }, 2400);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
+      clearInterval(cycle);
     };
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-[#0B1B2E] pt-14 pb-20 lg:pt-20 lg:pb-28 text-white">
+    <section className="relative overflow-hidden bg-[#0B1B2E] pt-16 pb-20 lg:pt-24 lg:pb-28 text-white">
+      {/* Stylized Grid Background */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage: "radial-gradient(ellipse at center, black 40%, transparent 85%)",
+          WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 85%)",
+        }}
+      />
+
       {/* Subtle mint & sky background glows */}
       <div
         className="pointer-events-none absolute -top-24 left-1/3 h-96 w-96 rounded-full opacity-20 blur-3xl"
@@ -40,6 +59,22 @@ export function HeroSection() {
         style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
       />
 
+      {/* Floating Channel Icons */}
+      <div className="pointer-events-none hidden lg:block">
+        <div className="animate-float-slow absolute left-10 top-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <ChannelIcon channel="whatsapp" className="h-6 w-6" />
+        </div>
+        <div className="animate-float-delayed absolute right-12 top-24 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <ChannelIcon channel="instagram" className="h-6 w-6" />
+        </div>
+        <div className="animate-float-delayed absolute left-16 bottom-32 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <ChannelIcon channel="facebook" className="h-5 w-5" />
+        </div>
+        <div className="animate-float-slow absolute right-16 bottom-36 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <ChannelIcon channel="rcs" className="h-5 w-5" />
+        </div>
+      </div>
+
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* Centered Header Content */}
         <div className="mx-auto max-w-5xl text-center">
@@ -48,16 +83,40 @@ export function HeroSection() {
             {hero.eyebrow}
           </div>
 
-          <h1 className="mt-6 text-[clamp(38px,5.2vw,66px)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
-            {hero.h1Start}
-            <span className="bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0] bg-clip-text text-transparent">
-              {hero.h1Gradient}
-            </span>
+          <h1 className="mt-6 text-[clamp(36px,5vw,64px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
+            Automate{" "}
+            <span
+              key={HERO_CHANNELS[channelIdx]}
+              className="inline-block bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0] bg-clip-text text-transparent transition-all duration-300"
+            >
+              {HERO_CHANNELS[channelIdx]}
+            </span>{" "}
+            conversations that convert
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             {hero.body}
           </p>
+
+          {/* Trust Badges */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white px-4 py-2 text-xs font-semibold text-[#0B1B2E] shadow-sm">
+              <ChannelIcon channel="whatsapp" className="h-4 w-4" />
+              <span>Powered by Official WhatsApp Business API</span>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white px-4 py-2 text-xs font-semibold text-[#0B1B2E] shadow-sm">
+              <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 text-[#0081FB]" aria-hidden="true">
+                <path
+                  d="M6.5 16.5c-2.2 0-3.5-1.7-3.5-4.1 0-2.7 1.7-4.9 4-4.9 1.9 0 3.3 1.4 5 4.2 1.7-2.8 3.1-4.2 5-4.2 2.3 0 4 2.2 4 4.9 0 2.4-1.3 4.1-3.5 4.1-1.7 0-3-1.1-4.5-3.4l-1-1.6-1 1.6c-1.5 2.3-2.8 3.4-4.5 3.4Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Meta Business Partners</span>
+            </div>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -77,7 +136,7 @@ export function HeroSection() {
         </div>
 
         {/* Centered 3-Channel Unified Workspace Preview */}
-        <div className="mx-auto mt-14 max-w-[1040px] rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-6 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
+        <div className="mx-auto mt-14 max-w-[1120px] rounded-2xl border border-white/15 bg-white/5 p-4 sm:p-6 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#29D7A3]" />
