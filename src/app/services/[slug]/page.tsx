@@ -12,6 +12,7 @@ import { WhatsAppMarketingView } from "@/components/whatsapp/WhatsAppMarketingVi
 import { InstagramAutomationView } from "@/components/instagram/InstagramAutomationView";
 import { FacebookMessengerView } from "@/components/facebook/FacebookMessengerView";
 import { RcsMessagingView } from "@/components/rcs/RcsMessagingView";
+import { SmsMarketingView } from "@/components/sms/SmsMarketingView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -49,6 +50,9 @@ export default async function ServiceDetailPage({
   }
   if (slug === "rcs-messaging") {
     return <RcsMessagingView />;
+  }
+  if (slug === "sms-marketing") {
+    return <SmsMarketingView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
