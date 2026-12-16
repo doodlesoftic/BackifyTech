@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Store, FileSpreadsheet, Users, Calendar } from "lucide-react";
+import { ArrowRight, Store, FileSpreadsheet, Users, Calendar, QrCode } from "lucide-react";
 import { HOME_CONTENT } from "@/data/home";
 import { FaqAccordion } from "@/components/FaqAccordion";
 
@@ -53,6 +53,11 @@ export function ScenariosSection() {
                     sizes="(max-width: 768px) 100vw, 560px"
                     className="object-cover"
                   />
+                  {item.id === "expo" && (
+                    <div className="absolute right-[19%] top-[44%] flex h-14 w-14 items-center justify-center rounded-lg border border-[#E6ECF2] bg-white/95 shadow-sm">
+                      <QrCode className="h-10 w-10 text-[#0B1B2E]" />
+                    </div>
+                  )}
                   {/* Chat overlay */}
                   <div className="absolute inset-x-3 bottom-3 rounded-xl border border-[#E6ECF2] bg-white/95 px-3.5 py-2.5 shadow-md backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1">
                     <div className="flex items-center justify-between text-[10px] text-[#4A5A6E] mb-0.5">
