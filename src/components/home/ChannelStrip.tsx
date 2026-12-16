@@ -55,8 +55,8 @@ export function ChannelStrip() {
         </div>
 
         <h2 className="mt-4 text-xl font-bold text-[#0B1B2E] sm:text-2xl">
-          Trusted by{" "}
-          <span className="brand-gradient-text">leading teams &amp; businesses</span>
+          Brands that{" "}
+          <span className="brand-gradient-text">keep every reply moving</span>
         </h2>
         <p className="mt-1.5 text-sm text-[#4A5A6E]">
           Powering customer conversations across retail, clinics, hospitality and agencies.
@@ -99,7 +99,7 @@ export function ChannelStrip() {
       {/* Bottom: Platforms & Integrations */}
       <div className="mx-auto mt-14 max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
         <h3 className="text-2xl font-bold tracking-tight text-[#0B1B2E] sm:text-3xl">
-          Automating Conversations with Global Scale
+          Connected to the channels &amp; tools you already run
         </h3>
       </div>
 
