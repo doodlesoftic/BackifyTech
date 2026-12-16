@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-white: #ffffff;
+  --bg-surface: #f6f8fa;
+  --bg-mint-tint: #eefbf7;
+  --bg-blue-tint: #eff8fe;
+  --border-light: #e6ecf2;
+
+  --navy: #0b1b2e;
+  --body: #4a5a6e;
+  --mint: #29d7a3;
+  --mint-text: #0f7a5a;
+  --sky: #4faef0;
+  --sky-text: #1b6fb5;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-body: var(--body);
+  --color-mint: var(--mint);
+  --color-mint-text: var(--mint-text);
+  --color-sky: var(--sky);
+  --color-sky-text: var(--sky-text);
+  --color-surface: var(--bg-surface);
+  --color-mint-tint: var(--bg-mint-tint);
+  --color-blue-tint: var(--bg-blue-tint);
+  --color-border-light: var(--border-light);
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-white);
+  color: var(--body);
+  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #0f7a5a 0%, #1b6fb5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-gradient-bg {
+  background: linear-gradient(135deg, #29d7a3, #4faef0);
+}
+
+.card-surface {
+  background: #ffffff;
+  border: 1px solid #e6ecf2;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(11, 27, 46, 0.07);
+}
+
+/* Animations */
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gradientDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dotTravel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatY 5s ease-in-out 2.5s infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee.paused {
+  animation-play-state: paused;
+}
+
+.animate-gradient-drift {
+  background-size: 200% 200%;
+  animation: gradientDrift 12s ease-in-out infinite;
+}
+
+.animate-wave-bar {
+  animation: waveBar 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-marquee,
+  .animate-gradient-drift,
+  .animate-wave-bar {
+    animation: none !important;
+    transform: none !important;
+  }
 }
