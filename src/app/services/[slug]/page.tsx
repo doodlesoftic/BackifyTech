@@ -9,6 +9,7 @@ import { ChannelIcon } from "@/components/ChannelIcon";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { DemoBanner } from "@/components/DemoBanner";
 import { WhatsAppMarketingView } from "@/components/whatsapp/WhatsAppMarketingView";
+import { InstagramAutomationView } from "@/components/instagram/InstagramAutomationView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -37,6 +38,9 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   if (slug === "whatsapp-marketing") {
     return <WhatsAppMarketingView />;
+  }
+  if (slug === "instagram-automation") {
+    return <InstagramAutomationView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
