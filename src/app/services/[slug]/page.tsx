@@ -20,9 +20,6 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === "whatsapp-marketing") {
-    return <WhatsAppMarketingView />;
-  }
   const service = SERVICE_DETAILS[slug];
   if (!service) return {};
   return {
