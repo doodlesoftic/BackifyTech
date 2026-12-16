@@ -39,8 +39,18 @@ function PlatformIcon({ type }: { type: string }) {
 }
 
 export function ChannelStrip() {
-  const platforms = [...PLATFORM_CARDS, ...PLATFORM_CARDS];
-  const clients = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
+  const platforms = [
+    ...PLATFORM_CARDS,
+    ...PLATFORM_CARDS,
+    ...PLATFORM_CARDS,
+    ...PLATFORM_CARDS,
+  ];
+  const clients = [
+    ...CLIENT_LOGOS,
+    ...CLIENT_LOGOS,
+    ...CLIENT_LOGOS,
+    ...CLIENT_LOGOS,
+  ];
 
   return (
     <section
