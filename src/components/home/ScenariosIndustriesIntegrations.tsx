@@ -94,20 +94,20 @@ export function IndustriesSection() {
   const { industries } = HOME_CONTENT;
 
   return (
-    <section className="bg-white py-16 lg:py-28">
+    <section className="bg-[#0B1B2E] py-16 lg:py-28 text-white">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-sm font-bold text-[#0F7A5A]">
+            <span className="text-sm font-bold text-[#29D7A3]">
               {industries.number}
             </span>
-            <h2 className="mt-2 text-[clamp(30px,4vw,44px)] font-bold leading-tight tracking-tight text-[#0B1B2E]">
+            <h2 className="mt-2 text-[clamp(30px,4vw,44px)] font-bold leading-tight tracking-tight text-white">
               {industries.heading}
             </h2>
           </div>
           <Link
             href="/industries"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F7A5A] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#29D7A3] hover:underline"
           >
             View all industries <ArrowRight className="h-4 w-4" />
           </Link>
@@ -118,9 +118,9 @@ export function IndustriesSection() {
             <Link
               key={ind.name}
               href={ind.href}
-              className="card-surface group overflow-hidden p-4 transition-all hover:border-[#29D7A3]"
+              className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 transition-all hover:border-[#29D7A3]"
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F6F8FA]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white/10">
                 <Image
                   src={ind.image}
                   alt={ind.alt}
@@ -130,10 +130,10 @@ export function IndustriesSection() {
                 />
               </div>
               <div className="mt-4 flex items-center justify-between px-1">
-                <h3 className="text-base font-bold text-[#0B1B2E]">
+                <h3 className="text-base font-bold text-white">
                   {ind.name}
                 </h3>
-                <ArrowRight className="h-4 w-4 text-[#0F7A5A] transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 text-[#29D7A3] transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
           ))}
