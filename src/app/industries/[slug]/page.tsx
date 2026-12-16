@@ -9,6 +9,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { DemoBanner } from "@/components/DemoBanner";
 import { HealthcareView } from "@/components/industries/HealthcareView";
 import { SalonsSpasView } from "@/components/industries/SalonsSpasView";
+import { AgenciesView } from "@/components/industries/AgenciesView";
 
 export function generateStaticParams() {
   return Object.keys(INDUSTRY_DETAILS).map((slug) => ({ slug }));
@@ -40,6 +41,9 @@ export default async function IndustryDetailPage({
   }
   if (slug === "salons-spas") {
     return <SalonsSpasView />;
+  }
+  if (slug === "agencies") {
+    return <AgenciesView />;
   }
   const industry = INDUSTRY_DETAILS[slug];
   if (!industry) notFound();
