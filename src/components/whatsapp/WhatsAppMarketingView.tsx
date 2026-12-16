@@ -139,6 +139,18 @@ export function WhatsAppMarketingView() {
   const [msgType, setMsgType] = useState<"marketing" | "utility">("marketing");
   const currentTab = TOOLKIT_TABS[activeTab];
 
+  React.useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const timer = setInterval(() => {
+      setActiveTab((prev) => (prev + 1) % TOOLKIT_TABS.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <>
       {/* 1. HERO (White Theme) */}
@@ -741,11 +753,24 @@ export function WhatsAppMarketingView() {
                           : "border-transparent hover:bg-[#F6F8FA]"
                       }`}
                     >
-                      <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${active ? "text-[#0F7A5A]" : "text-[#4A5A6E]"}`} />
-                      <div>
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
+                          active
+                            ? "border-[#29D7A3] bg-[#29D7A3] text-[#0B1B2E]"
+                            : "border-[#E6ECF2] bg-[#F6F8FA] text-[#4A5A6E]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <div className="flex-1">
                         <p className="text-sm font-bold text-[#0B1B2E]">{tab.label}</p>
                         {active && (
-                          <p className="mt-1 text-xs leading-relaxed text-[#4A5A6E]">{tab.desc}</p>
+                          <>
+                            <p className="mt-1 text-xs leading-relaxed text-[#4A5A6E]">{tab.desc}</p>
+                            <div className="mt-2.5 h-0.5 w-full overflow-hidden rounded-full bg-[#E6ECF2]">
+                              <div className="h-full w-full bg-[#29D7A3]" />
+                            </div>
+                          </>
                         )}
                       </div>
                     </button>
