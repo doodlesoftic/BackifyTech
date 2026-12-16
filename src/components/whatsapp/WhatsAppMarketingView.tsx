@@ -226,14 +226,22 @@ export function WhatsAppMarketingView() {
                 </div>
 
                 {/* Phone Frame */}
-                <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[32px] border-[5px] border-[#0B1B2E] bg-[#ECE5DD] shadow-xl">
-                  <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
+                <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[36px] border-[6px] border-[#0B1B2E] bg-[#ECE5DD] shadow-2xl">
+                  <div className="flex items-center justify-between bg-[#075E54] px-5 pt-2.5 pb-1 text-[10px] font-semibold text-white">
+                    <span>9:41</span>
+                    <div className="h-3.5 w-16 rounded-full bg-[#0B1B2E]" />
+                    <span>5G</span>
+                  </div>
+                  <div className="flex items-center justify-between bg-[#075E54] px-4 py-2.5 text-white">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#29D7A3] text-xs font-bold text-[#0B1B2E]">
                         BT
                       </div>
                       <div>
-                        <p className="text-xs font-bold">BackifyTech Store</p>
+                        <p className="text-xs font-bold flex items-center gap-1">
+                          BackifyTech Store{" "}
+                          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#29D7A3]" />
+                        </p>
                         <p className="text-[10px] text-white/80">Official Business</p>
                       </div>
                     </div>
@@ -241,13 +249,21 @@ export function WhatsAppMarketingView() {
                   </div>
 
                   <div className="p-3.5 space-y-2.5 text-xs">
-                    <div className="rounded-xl bg-white p-3 shadow-xs">
-                      <p className="font-bold text-[#0B1B2E]">Weekend Sale is live!</p>
-                      <p className="mt-1 text-[#4A5A6E]">
-                        20% off new arrivals for opted-in members.
-                      </p>
-                      <div className="mt-2 border-t border-[#E6ECF2] pt-2 text-center font-semibold text-[#1B6FB5]">
-                        View offer
+                    <div className="overflow-hidden rounded-xl bg-white shadow-xs">
+                      <div className="flex h-20 items-center justify-between bg-gradient-to-r from-[#EEFBF7] to-[#EFF8FE] px-3.5">
+                        <div>
+                          <p className="text-[10px] font-bold uppercase text-[#0F7A5A]">Weekend Sale</p>
+                          <p className="text-sm font-bold text-[#0B1B2E]">Flat 20% Off</p>
+                        </div>
+                        <ShoppingCart className="h-7 w-7 text-[#0F7A5A]" />
+                      </div>
+                      <div className="p-3">
+                        <p className="text-[#4A5A6E]">
+                          New arrivals are live for opted-in members.
+                        </p>
+                        <div className="mt-2 border-t border-[#E6ECF2] pt-2 text-center font-semibold text-[#1B6FB5]">
+                          View offer
+                        </div>
                       </div>
                     </div>
                     <div className="ml-auto w-fit rounded-xl rounded-tr-sm bg-[#DCF8C6] px-3 py-2 text-[#0B1B2E]">
@@ -261,8 +277,31 @@ export function WhatsAppMarketingView() {
                     </div>
                   </div>
                 </div>
+
+                {/* Floating Bottom Pill */}
+                <div className="animate-float-delayed mt-4 flex items-center justify-between rounded-2xl border border-[#E6ECF2] bg-white px-4 py-2.5 shadow-sm">
+                  <span className="text-xs font-semibold text-[#0B1B2E]">
+                    Team Inbox: <span className="text-[#0F7A5A]">12 new replies</span>
+                  </span>
+                  <span className="text-[10px] font-medium text-[#4A5A6E]">Sample data</span>
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Bottom 4-Stat Bar */}
+          <div className="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-6 lg:grid-cols-4">
+            {[
+              { title: "Official API", sub: "Verified business sender" },
+              { title: "1 click", sub: "Message your opted-in list" },
+              { title: "24x7", sub: "Automated replies while you sleep" },
+              { title: "No coding", sub: "Setup & templates handled" },
+            ].map((stat) => (
+              <div key={stat.title} className="text-center">
+                <p className="text-xl font-bold text-[#0B1B2E] sm:text-2xl">{stat.title}</p>
+                <p className="mt-1 text-xs text-[#4A5A6E]">{stat.sub}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -606,13 +645,14 @@ export function WhatsAppMarketingView() {
           </div>
 
           <div className="mx-auto mt-12 max-w-[1040px] rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-10">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="relative grid grid-cols-1 gap-8 md:grid-cols-3">
+              <div className="hidden md:block absolute top-5 left-10 right-10 border-t-2 border-dashed border-[#29D7A3]/40" />
               {[
                 { step: "1", tag: "Day 1", title: "Pick your plan", desc: "Choose the channels and monthly volume that fit your business." },
                 { step: "2", tag: "Onboarding call", title: "We set it up with you", desc: "Our team connects your WhatsApp Business Platform and templates." },
                 { step: "3", tag: "Right after setup", title: "Send your first offer", desc: "Upload opted-in contacts, pick an approved template, and hit send." },
               ].map((s) => (
-                <div key={s.step}>
+                <div key={s.step} className="relative z-10">
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#29D7A3] text-sm font-bold text-[#0B1B2E]">
                     {s.step}
                   </div>
