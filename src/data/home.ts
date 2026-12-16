@@ -75,7 +75,7 @@ export const HOME_CONTENT = {
     ],
   },
   whatYouCanDo: {
-    number: "02.",
+    number: "03.",
     heading: "What you can do with BackifyTech",
     items: [
       {
@@ -105,7 +105,7 @@ export const HOME_CONTENT = {
     ],
   },
   howItWorks: {
-    number: "03.",
+    number: "02.",
     heading: "How it works",
     steps: [
       {

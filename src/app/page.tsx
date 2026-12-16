@@ -39,8 +39,8 @@ export default function HomePage() {
       <HeroSection />
       <ChannelStrip />
       <ChannelsSection />
-      <WhatYouCanDoSection />
       <HowItWorksSection />
+      <WhatYouCanDoSection />
       <ScenariosSection />
       <IndustriesSection />
       <IntegrationsSection />
