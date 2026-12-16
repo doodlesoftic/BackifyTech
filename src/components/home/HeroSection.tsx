@@ -93,7 +93,7 @@ export function HeroSection() {
 
           <h1 className="mt-6 text-[clamp(36px,5vw,64px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
             Automate{" "}
-            <span className="relative inline-flex min-w-[190px] justify-center align-baseline sm:min-w-[260px]">
+            <span className="relative inline-flex w-[220px] justify-center align-baseline sm:w-[330px]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={HERO_CHANNELS[channelIdx]}
