@@ -325,18 +325,60 @@ export function IntegrationsSection() {
   );
 }
 
+const EXTENDED_HOME_FAQS = [
+  ...HOME_CONTENT.faq.items,
+  {
+    q: "How fast can we launch our first WhatsApp or Instagram flow?",
+    a: "Most teams go live within a few days once business verification and message templates are approved. We handle the flow setup and testing with you.",
+  },
+  {
+    q: "Can we connect BackifyTech to Shopify, WooCommerce, or Google Sheets?",
+    a: "Yes. We plan integrations with your online store, spreadsheet, CRM, or booking system and confirm the exact setup during your demo.",
+  },
+  {
+    q: "What happens if a customer replies outside business hours?",
+    a: "Automated flows answer common questions, capture booking or order details, and queue the conversation in your shared inbox for your team.",
+  },
+];
+
 export function HomeFaqSection() {
   const { faq } = HOME_CONTENT;
   return (
-    <section className="bg-white py-16 lg:py-24">
-      <div className="mx-auto max-w-[840px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <span className="text-sm font-bold text-[#0F7A5A]">{faq.number}</span>
-          <h2 className="mt-2 text-[clamp(30px,4vw,44px)] font-bold leading-tight tracking-tight text-[#0B1B2E]">
-            {faq.heading}
-          </h2>
+    <section className="bg-white py-16 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
+              {faq.number} FAQ &mdash; Clear Answers
+            </span>
+            <h2 className="mt-2 text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-tight text-[#0B1B2E]">
+              Questions deserve clear answers.
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-[#4A5A6E]">
+            Everything you need to know about channels, consent, human handover, and pricing.
+          </p>
         </div>
-        <FaqAccordion items={faq.items} />
+
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Left: Transparent Flow Diagram (no background) */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-[440px]">
+              <Image
+                src="/images/home/faq-flow.png"
+                alt="Automated WhatsApp shopping, rating, and support journey flow"
+                width={440}
+                height={660}
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
+
+          {/* Right: 7 Numbered FAQ Cards */}
+          <div className="lg:col-span-7">
+            <FaqAccordion items={EXTENDED_HOME_FAQS} />
+          </div>
+        </div>
       </div>
     </section>
   );
