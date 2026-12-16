@@ -58,7 +58,7 @@ export function ChannelStrip() {
       className="border-b border-[#E6ECF2] bg-white py-14 lg:py-20 overflow-hidden"
     >
       {/* Top: Trusted Clients */}
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#E6ECF2] bg-[#F6F8FA] px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B1B2E]">
           <Star className="h-3.5 w-3.5 fill-[#29D7A3] text-[#29D7A3]" />
           <span>Trusted by fast-growing brands</span>
@@ -107,7 +107,7 @@ export function ChannelStrip() {
       </div>
 
       {/* Bottom: Platforms & Integrations */}
-      <div className="mx-auto mt-14 max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+      <div className="mx-auto mt-14 max-w-[1366px] px-4 sm:px-6 lg:px-8 text-center">
         <h3 className="text-2xl font-bold tracking-tight text-[#0B1B2E] sm:text-3xl">
           Connected to the channels &amp; tools you already run
         </h3>

@@ -64,7 +64,7 @@ export function RestaurantAutomationView() {
 
       {/* S1. SERVICE HERO */}
       <section className="bg-[#FAF8F4] pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },

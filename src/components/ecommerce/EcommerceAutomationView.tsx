@@ -81,7 +81,7 @@ export function EcommerceAutomationView() {
 
       {/* S1. STORE HERO */}
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -185,7 +185,7 @@ export function EcommerceAutomationView() {
 
       {/* S2. LEAK MAP */}
       <section className="bg-[#F6F8FA] py-16 lg:py-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             STAGE 01 &middot; DROP-OFFS
           </span>
@@ -212,7 +212,7 @@ export function EcommerceAutomationView() {
 
       {/* S3. JOURNEY SIMULATOR */}
       <section id="journey-simulator" className="bg-white py-16 lg:py-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#1B6FB5]">
@@ -273,7 +273,7 @@ export function EcommerceAutomationView() {
 
       {/* S4. AUTOMATION RECIPES */}
       <section className="bg-[#F6F8FA] py-16 lg:py-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
@@ -386,7 +386,7 @@ export function EcommerceAutomationView() {
 
       {/* S6 & S7. CHANNEL MATRIX & INTEGRATIONS */}
       <section className="bg-[#F6F8FA] py-16 lg:py-24 border-b border-[#E6ECF2]">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
             <h2 className="text-2xl font-bold text-[#0B1B2E]">Integrations</h2>
             <p className="mt-2 text-sm text-[#4A5A6E]">

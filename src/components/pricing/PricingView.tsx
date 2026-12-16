@@ -102,7 +102,7 @@ export function PricingView() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-br from-[#EFF8FE] via-white to-[#EEFBF7] pt-10 pb-20 lg:pt-16 lg:pb-28">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Pricing" }]} />
 
           <div className="mx-auto max-w-3xl text-center">

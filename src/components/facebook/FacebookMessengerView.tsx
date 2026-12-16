@@ -252,7 +252,7 @@ export function FacebookMessengerView() {
 
       {/* S2. HERO (White) */}
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -402,7 +402,7 @@ export function FacebookMessengerView() {
 
       {/* S4. AD TO CHAT (Dark) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
               Ad to Chat
@@ -475,7 +475,7 @@ export function FacebookMessengerView() {
 
       {/* S5. TOP MESSENGER AUTOMATIONS (White) */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <span className="inline-block rounded-full bg-[#EEFBF7] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F7A5A]">
@@ -535,7 +535,7 @@ export function FacebookMessengerView() {
 
       {/* S6. FLOW SIMULATOR (White section, dark panel) */}
       <section className="bg-[#F6F8FA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(30px,4vw,44px)] font-bold text-[#0B1B2E]">
               Pick an entry point. <span className="brand-gradient-text">Watch the flow.</span>
@@ -635,7 +635,7 @@ export function FacebookMessengerView() {
 
       {/* S7. TEAM INBOX (Dark) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <h2 className="text-[clamp(30px,4vw,44px)] font-bold leading-tight">
@@ -699,7 +699,7 @@ export function FacebookMessengerView() {
 
       {/* S8. FULL TOOLKIT (White) */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(30px,4vw,44px)] font-bold text-[#0B1B2E]">
               More than auto-replies. <span className="brand-gradient-text">A full Messenger toolkit.</span>
@@ -779,7 +779,7 @@ export function FacebookMessengerView() {
 
       {/* S9. HOW IT WORKS (Dark) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(30px,4vw,44px)] font-bold">
               Go live in <span className="text-[#29D7A3]">3 simple steps.</span>
@@ -817,7 +817,7 @@ export function FacebookMessengerView() {
 
       {/* S10. CROSS-CHANNEL STRIP (White) */}
       <section className="border-b border-[#E6ECF2] bg-[#F6F8FA] py-10">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm font-medium text-[#0B1B2E] sm:text-base">
             One team, every chat channel.
           </p>

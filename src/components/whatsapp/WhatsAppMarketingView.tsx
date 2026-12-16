@@ -155,7 +155,7 @@ export function WhatsAppMarketingView() {
     <>
       {/* 1. HERO (White Theme) */}
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -360,7 +360,7 @@ export function WhatsAppMarketingView() {
 
       {/* 2. ONE CLICK BROADCAST (Dark Section #1) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
               One Click Broadcast
@@ -510,7 +510,7 @@ export function WhatsAppMarketingView() {
 
       {/* 3. LAUNCH CONTROL (White Theme) */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full bg-[#EEFBF7] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F7A5A]">
               Launch Control
@@ -643,7 +643,7 @@ export function WhatsAppMarketingView() {
 
       {/* 4. TEAM INBOX (Dark Section #2) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
@@ -726,7 +726,7 @@ export function WhatsAppMarketingView() {
 
       {/* 5. FULL WHATSAPP TOOLKIT (White Theme) */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full bg-[#EEFBF7] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F7A5A]">
               Everything in one place
@@ -814,7 +814,7 @@ export function WhatsAppMarketingView() {
 
       {/* 6. GO LIVE IN 3 SIMPLE STEPS (Dark Section #3) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
               How it works

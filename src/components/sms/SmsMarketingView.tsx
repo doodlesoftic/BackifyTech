@@ -44,7 +44,7 @@ export function SmsMarketingView() {
 
       {/* S1. DISPATCH HERO */}
       <section className="border-b border-[#E6ECF2] bg-[#FAF9F6] pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -126,7 +126,7 @@ export function SmsMarketingView() {
 
       {/* S2. TYPE LANES */}
       <section className="border-b border-[#E6ECF2] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             [01] &middot; MESSAGE CATEGORIES
           </span>
@@ -157,7 +157,7 @@ export function SmsMarketingView() {
 
       {/* S3. SEGMENT COUNTER */}
       <section id="segment-counter" className="border-b border-[#E6ECF2] bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             [02] &middot; SEGMENT COUNTER
           </span>
@@ -202,7 +202,7 @@ export function SmsMarketingView() {
 
       {/* S4. TEMPLATE FILLER & HEADER DECODER */}
       <section className="border-b border-[#E6ECF2] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             [03] &middot; TEMPLATES &amp; SENDER ID
           </span>
@@ -292,7 +292,7 @@ export function SmsMarketingView() {
 
       {/* S5. DLT CHECKLIST */}
       <section className="border-b border-[#E6ECF2] bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             [04] &middot; DLT REGISTRATION
           </span>
@@ -320,7 +320,7 @@ export function SmsMarketingView() {
 
       {/* S6. ROUTE TRACKER (The one dark section) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#29D7A3]">
             [05] &middot; DISPATCH ROUTE
           </span>
@@ -355,7 +355,7 @@ export function SmsMarketingView() {
 
       {/* S7. USE CASE LEDGER */}
       <section className="border-b border-[#E6ECF2] bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">
             [06] &middot; USE CASE LEDGER
           </span>
@@ -390,7 +390,7 @@ export function SmsMarketingView() {
 
       {/* S8. CHANNEL TABLE */}
       <section className="border-b border-[#E6ECF2] bg-[#FAF9F6] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">

@@ -24,7 +24,7 @@ export function DemoBanner({
 }: DemoBannerProps) {
   return (
     <section className="py-16 lg:py-24 bg-white">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <div className="animate-gradient-drift relative overflow-hidden rounded-3xl border border-[#E6ECF2] bg-gradient-to-br from-[#EEFBF7] via-white to-[#EFF8FE] p-8 shadow-[0_16px_48px_rgba(11,27,46,0.08)] sm:p-12 lg:p-16">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">

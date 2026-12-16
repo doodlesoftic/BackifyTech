@@ -12,7 +12,7 @@ export function ScenariosSection() {
 
   return (
     <section className="bg-[#F6F8FA] py-16 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-sm font-bold text-[#0F7A5A]">
             {scenarios.number}
@@ -221,7 +221,7 @@ export function IndustriesSection() {
 
   return (
     <section className="bg-white py-16 lg:py-28 text-[#0B1B2E]">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <div>
           <span className="text-sm font-bold text-[#0F7A5A]">
             {industries.number} INDUSTRIES
@@ -401,7 +401,7 @@ export function IntegrationsSection() {
         style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
       />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <span className="text-sm font-bold text-[#29D7A3]">
@@ -496,7 +496,7 @@ export function HomeFaqSection() {
   const { faq } = HOME_CONTENT;
   return (
     <section className="bg-white py-16 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end mb-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0F7A5A]">

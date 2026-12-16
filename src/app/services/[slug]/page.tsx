@@ -74,7 +74,7 @@ export default async function ServiceDetailPage({
   return (
     <>
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -141,7 +141,7 @@ export default async function ServiceDetailPage({
       </section>
 
       <section className="bg-[#F6F8FA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8 space-y-12">
           {service.sections.map((sec) => (
             <div key={sec.number} className="card-surface p-6 sm:p-10">
               <span className="text-sm font-bold text-[#0F7A5A]">{sec.number}</span>
@@ -180,7 +180,7 @@ export default async function ServiceDetailPage({
       )}
 
       <section className="bg-[#F6F8FA] py-16">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <h2 className="text-xl font-bold text-[#0B1B2E]">Related services</h2>
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {related.map((r) => (

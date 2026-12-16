@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="bg-white pt-10 pb-20 lg:pt-16 lg:pb-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">

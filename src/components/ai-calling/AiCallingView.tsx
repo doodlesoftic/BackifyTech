@@ -71,7 +71,7 @@ export function AiCallingView() {
 
       {/* S1. CALL HERO (Centered) */}
       <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -204,7 +204,7 @@ export function AiCallingView() {
 
       {/* S2. SCENARIO DIAL */}
       <section className="bg-[#F6F8FA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-[clamp(30px,4vw,44px)] font-bold text-[#0B1B2E]">
               What should the call get done?
@@ -410,7 +410,7 @@ export function AiCallingView() {
 
       {/* S8. SETUP PATH */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <h2 className="mb-10 text-center text-[clamp(30px,4vw,42px)] font-bold text-[#0B1B2E]">
             Five steps to launch
           </h2>

@@ -86,7 +86,7 @@ export function RcsMessagingView() {
           style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
         />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -152,7 +152,7 @@ export function RcsMessagingView() {
 
       {/* S2. MESSAGE MORPH (Before/After SMS -> RCS) */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B6FB5]">
               01 / MESSAGE UPGRADE
@@ -219,7 +219,7 @@ export function RcsMessagingView() {
 
       {/* S3. BENTO GRID: What you can send */}
       <section className="bg-[#F4F9FF] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B6FB5]">
             02 / CAPABILITIES
           </span>
@@ -283,7 +283,7 @@ export function RcsMessagingView() {
 
       {/* S4. CAMPAIGN BUILDER (Interactive) */}
       <section id="rcs-builder" className="bg-white py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B6FB5]">
               03 / INTERACTIVE BUILDER
@@ -367,7 +367,7 @@ export function RcsMessagingView() {
 
       {/* S5. USE CASE SWITCHER */}
       <section className="bg-[#F4F9FF] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#1B6FB5]">
               04 / USE CASES
@@ -414,7 +414,7 @@ export function RcsMessagingView() {
 
       {/* S6. FALLBACK ROUTER (The one dark section) */}
       <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 text-center">
+        <div className="mx-auto max-w-[1366px] px-4 sm:px-6 lg:px-8 text-center">
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#4FAEF0]">
             05 / FALLBACK ROUTING
           </span>
