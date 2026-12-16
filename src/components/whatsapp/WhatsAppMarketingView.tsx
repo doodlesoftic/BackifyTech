@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   CheckCircle2,
   CheckCheck,
@@ -199,9 +200,9 @@ export function WhatsAppMarketingView() {
               </div>
             </div>
 
-            {/* Right: Rich Dark Gradient Stage + Phone Chat Mockup */}
+            {/* Right: Overlapping Studio Photo + Phone Chat Mockup + Floating Cards */}
             <div className="relative lg:col-span-6">
-              <div className="relative mx-auto max-w-[480px] overflow-hidden rounded-3xl border border-[#0B1B2E]/10 bg-gradient-to-br from-[#0B1B2E] via-[#0F2942] to-[#0B1B2E] p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,27,46,0.18)]">
+              <div className="relative mx-auto max-w-[540px] overflow-hidden rounded-3xl border border-[#0B1B2E]/10 bg-gradient-to-br from-[#0B1B2E] via-[#0F2942] to-[#0B1B2E] p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,27,46,0.2)]">
                 <div
                   className="pointer-events-none absolute -top-16 -left-16 h-64 w-64 rounded-full opacity-35 blur-3xl"
                   style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
@@ -211,80 +212,118 @@ export function WhatsAppMarketingView() {
                   style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
                 />
 
-                {/* Floating Stat Top */}
-                <div className="animate-float-slow mb-4 flex items-center justify-between rounded-2xl border border-[#E6ECF2] bg-white px-4 py-3 shadow-sm">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F7A5A]">
-                      Broadcast &bull; Weekend Sale
-                    </p>
-                    <p className="text-sm font-bold text-[#0B1B2E]">
-                      Sent to 4,820 customers
-                    </p>
+                <div className="relative flex flex-col sm:block sm:min-h-[470px]">
+                  {/* Background Studio Photo (Right) */}
+                  <div className="hidden sm:block absolute right-0 top-6 w-[62%] aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 shadow-xl">
+                    <Image
+                      src="/images/home/hero.webp"
+                      alt="Small business owner checking orders on her phone"
+                      fill
+                      sizes="340px"
+                      className="object-cover"
+                    />
                   </div>
-                  <span className="rounded-full bg-[#EEFBF7] px-2.5 py-1 text-[10px] font-semibold text-[#0F7A5A]">
-                    Sample data
-                  </span>
-                </div>
 
-                {/* Phone Frame */}
-                <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[36px] border-[6px] border-[#0B1B2E] bg-[#ECE5DD] shadow-2xl">
-                  <div className="flex items-center justify-between bg-[#075E54] px-5 pt-2.5 pb-1 text-[10px] font-semibold text-white">
-                    <span>9:41</span>
-                    <div className="h-3.5 w-16 rounded-full bg-[#0B1B2E]" />
-                    <span>5G</span>
+                  {/* Glowing WhatsApp Badge (Top Right) */}
+                  <div className="hidden sm:flex absolute -right-1 top-1 z-30 h-14 w-14 items-center justify-center rounded-full bg-[#25D366]/25 ring-4 ring-[#25D366]/20 backdrop-blur-md">
+                    <ChannelIcon channel="whatsapp" className="h-8 w-8" />
                   </div>
-                  <div className="flex items-center justify-between bg-[#075E54] px-4 py-2.5 text-white">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#29D7A3] text-xs font-bold text-[#0B1B2E]">
-                        BT
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold flex items-center gap-1">
-                          BackifyTech Store{" "}
-                          <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#29D7A3]" />
-                        </p>
-                        <p className="text-[10px] text-white/80">Official Business</p>
-                      </div>
+
+                  {/* Floating Broadcast Card (Top Center) */}
+                  <div className="animate-float-slow relative sm:absolute sm:left-24 sm:top-0 z-30 mb-4 sm:mb-0 rounded-xl border border-white/20 bg-[#0B1B2E]/90 px-4 py-2.5 text-white shadow-xl backdrop-blur-md">
+                    <p className="text-[9px] font-bold uppercase tracking-wider text-slate-300">
+                      BROADCAST &bull; WEEKEND SALE
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold">
+                      Sent to <span className="text-[#29D7A3]">4,820</span> customers
+                    </p>
+                    <div className="mt-1.5 h-1 w-full rounded-full bg-white/15">
+                      <div className="h-1 w-4/5 rounded-full bg-[#29D7A3]" />
                     </div>
-                    <span className="text-[9px] bg-white/15 px-1.5 py-0.5 rounded">Sample</span>
                   </div>
 
-                  <div className="p-3.5 space-y-2.5 text-xs">
-                    <div className="overflow-hidden rounded-xl bg-white shadow-xs">
-                      <div className="flex h-20 items-center justify-between bg-gradient-to-r from-[#EEFBF7] to-[#EFF8FE] px-3.5">
+                  {/* Phone Frame (Left) */}
+                  <div className="relative z-20 mx-auto sm:mx-0 sm:mt-8 w-full max-w-[285px] overflow-hidden rounded-[34px] border-[5px] border-[#0B1B2E] bg-[#ECE5DD] shadow-2xl">
+                    <div className="flex items-center justify-between bg-[#075E54] px-4 pt-2 pb-1 text-[10px] font-semibold text-white">
+                      <span>9:41</span>
+                      <div className="h-3 w-14 rounded-full bg-[#0B1B2E]" />
+                      <span>5G</span>
+                    </div>
+                    <div className="flex items-center justify-between bg-[#075E54] px-3.5 py-2 text-white">
+                      <div className="flex items-center gap-2">
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#29D7A3] text-[10px] font-bold text-[#0B1B2E]">
+                          BT
+                        </div>
                         <div>
-                          <p className="text-[10px] font-bold uppercase text-[#0F7A5A]">Weekend Sale</p>
-                          <p className="text-sm font-bold text-[#0B1B2E]">Flat 20% Off</p>
-                        </div>
-                        <ShoppingCart className="h-7 w-7 text-[#0F7A5A]" />
-                      </div>
-                      <div className="p-3">
-                        <p className="text-[#4A5A6E]">
-                          New arrivals are live for opted-in members.
-                        </p>
-                        <div className="mt-2 border-t border-[#E6ECF2] pt-2 text-center font-semibold text-[#1B6FB5]">
-                          View offer
+                          <p className="text-[11px] font-bold flex items-center gap-1">
+                            BackifyTech Store{" "}
+                            <span className="inline-block h-2 w-2 rounded-full bg-[#29D7A3]" />
+                          </p>
+                          <p className="text-[9px] text-white/80">Business account</p>
                         </div>
                       </div>
+                      <span className="text-[8px] bg-white/15 px-1.5 py-0.5 rounded">Sample</span>
                     </div>
-                    <div className="ml-auto w-fit rounded-xl rounded-tr-sm bg-[#DCF8C6] px-3 py-2 text-[#0B1B2E]">
-                      Send one in Medium please!
-                    </div>
-                    <div className="rounded-xl bg-white p-2.5 shadow-xs">
-                      <p className="text-[#0B1B2E]">Done! Here is your payment link.</p>
-                      <div className="mt-1 flex justify-end">
-                        <CheckCheck className="h-3.5 w-3.5 text-[#1B6FB5]" />
+
+                    <div className="p-3 space-y-2 text-[11px]">
+                      <div className="overflow-hidden rounded-xl bg-white shadow-xs">
+                        {/* Coral Kurta Suit Product Graphic */}
+                        <div className="flex h-28 items-center justify-center bg-[#F5EFE6]">
+                          <svg viewBox="0 0 120 110" className="h-24 w-24" aria-hidden="true">
+                            {/* Hanger */}
+                            <path d="M60 12 C60 8, 65 8, 65 12 C65 15, 60 16, 60 19 L34 30 L86 30 Z" fill="none" stroke="#8C6239" strokeWidth="2.5" strokeLinejoin="round" />
+                            {/* Kurta */}
+                            <path d="M40 30 L26 46 L34 52 L42 42 L42 92 L78 92 L78 42 L86 52 L94 46 L80 30 Z" fill="#E85D75" />
+                            {/* Embroidery */}
+                            <rect x="55" y="34" width="10" height="26" rx="2" fill="#F9D57E" fillOpacity="0.85" />
+                            <path d="M42 87 H78" stroke="#F9D57E" strokeWidth="2.5" />
+                          </svg>
+                        </div>
+                        <div className="p-2.5">
+                          <p className="font-semibold text-[#0B1B2E]">
+                            Weekend Sale is live! Flat 20% off on new kurtas, today only.
+                          </p>
+                          <div className="mt-2 border-t border-[#E6ECF2] pt-1.5 text-center font-semibold text-[#1B6FB5]">
+                            View offer
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="ml-auto w-fit rounded-xl rounded-tr-sm bg-[#DCF8C6] px-2.5 py-1.5 text-[#0B1B2E]">
+                        Coral one in M please
+                      </div>
+
+                      <div className="rounded-xl bg-white p-2.5 shadow-xs">
+                        <p className="text-[#0B1B2E]">Done! Here is your payment link</p>
+                        <div className="mt-1.5 border-t border-[#E6ECF2] pt-1.5 text-center font-semibold text-[#1B6FB5]">
+                          Pay &#8377;1,199
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Floating Bottom Pill */}
-                <div className="animate-float-delayed mt-4 flex items-center justify-between rounded-2xl border border-[#E6ECF2] bg-white px-4 py-2.5 shadow-sm">
-                  <span className="text-xs font-semibold text-[#0B1B2E]">
-                    Team Inbox: <span className="text-[#0F7A5A]">12 new replies</span>
-                  </span>
-                  <span className="text-[10px] font-medium text-[#4A5A6E]">Sample data</span>
+                  {/* Floating Team Inbox Pill (Middle Right) */}
+                  <div className="animate-float-delayed hidden sm:block absolute right-0 top-56 z-30 rounded-xl border border-white/20 bg-[#0B1B2E]/90 px-3.5 py-2.5 text-white shadow-xl backdrop-blur-md">
+                    <p className="text-[9px] font-bold uppercase tracking-wider text-slate-300">
+                      TEAM INBOX
+                    </p>
+                    <p className="text-xs font-bold">
+                      <span className="text-[#29D7A3]">12</span> new replies
+                    </p>
+                  </div>
+
+                  {/* Floating New Order Pill (Bottom Right) */}
+                  <div className="animate-float-slow hidden sm:flex absolute right-2 bottom-2 z-30 items-center gap-3 rounded-xl border border-white/20 bg-[#0B1B2E]/90 px-4 py-2.5 text-white shadow-xl backdrop-blur-md">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#29D7A3]/20 text-xs font-bold text-[#29D7A3]">
+                      &#8377;
+                    </div>
+                    <div>
+                      <p className="text-[9px] font-bold uppercase tracking-wider text-slate-300">
+                        NEW ORDER &bull; PAID VIA UPI
+                      </p>
+                      <p className="text-sm font-bold text-white">&#8377;1,199 <span className="text-[9px] font-normal text-slate-400">Sample data</span></p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
