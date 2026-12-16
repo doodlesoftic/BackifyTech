@@ -511,21 +511,21 @@ export function WhatsAppMarketingView() {
             </p>
           </div>
 
-          <div className="card-surface mx-auto mt-12 max-w-[1040px] p-6 sm:p-10">
+          <div className="mx-auto mt-12 max-w-[1100px] overflow-hidden rounded-3xl border border-[#29D7A3]/25 bg-gradient-to-br from-[#0B1B2E] via-[#0B2E2B] to-[#0B1B2E] p-6 sm:p-10 text-white shadow-[0_24px_60px_rgba(11,27,46,0.2)]">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5 space-y-5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#4A5A6E]">
-                    Customers on your list (Sample data)
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    Customers on your list
                   </p>
-                  <p className="mt-1 text-3xl font-bold text-[#0B1B2E]">5,000</p>
-                  <div className="mt-2 h-2 w-full rounded-full bg-[#E6ECF2]">
+                  <p className="mt-1 text-3xl font-bold text-white">5,000</p>
+                  <div className="mt-2.5 h-2 w-full rounded-full bg-white/15">
                     <div className="h-2 w-2/3 rounded-full bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0]" />
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#4A5A6E] mb-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">
                     Message Type
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -534,8 +534,8 @@ export function WhatsAppMarketingView() {
                       onClick={() => setMsgType("marketing")}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                         msgType === "marketing"
-                          ? "border-[#29D7A3] bg-[#EEFBF7] text-[#0B1B2E]"
-                          : "border-[#E6ECF2] bg-white text-[#4A5A6E]"
+                          ? "border-[#29D7A3] bg-[#29D7A3] text-[#0B1B2E]"
+                          : "border-white/15 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
                     >
                       Marketing offer
@@ -545,8 +545,8 @@ export function WhatsAppMarketingView() {
                       onClick={() => setMsgType("utility")}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                         msgType === "utility"
-                          ? "border-[#29D7A3] bg-[#EEFBF7] text-[#0B1B2E]"
-                          : "border-[#E6ECF2] bg-white text-[#4A5A6E]"
+                          ? "border-[#29D7A3] bg-[#29D7A3] text-[#0B1B2E]"
+                          : "border-white/15 bg-white/5 text-slate-300 hover:bg-white/10"
                       }`}
                     >
                       Order update
@@ -556,22 +556,73 @@ export function WhatsAppMarketingView() {
 
                 <Link
                   href="/book-a-demo"
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#29D7A3] px-5 py-2.5 text-sm font-semibold text-[#0B1B2E] hover:bg-[#22c493]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#29D7A3] px-5 py-2.5 text-sm font-bold text-[#0B1B2E] hover:bg-[#22c493]"
                 >
-                  Launch my first campaign <ArrowRight className="h-4 w-4" />
+                  Launch broadcast <ArrowRight className="h-4 w-4" />
                 </Link>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+                    <p className="text-[10px] text-slate-300">Sent</p>
+                    <p className="mt-0.5 text-lg font-bold text-white">5,000</p>
+                  </div>
+                  <div className="rounded-xl border border-white/15 bg-white/5 p-3">
+                    <p className="text-[10px] text-slate-300">Meta charge</p>
+                    <p className="mt-0.5 text-sm font-bold text-[#29D7A3]">Sample data</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col items-center justify-center rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-8 text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#29D7A3]/20 border border-[#29D7A3]">
+              {/* Right: Circular Radial Network with Profile Icon Nodes */}
+              <div className="lg:col-span-7 relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0B1B2E]/60 p-6">
+                <div className="absolute left-4 top-4 font-mono text-[10px] text-[#29D7A3]/80">
+                  <p>BROADCAST // WEEKEND_SALE</p>
+                  <p>STATUS: {msgType === "marketing" ? "SENT TO 5,000" : "UTILITY READY"}</p>
+                </div>
+
+                {/* Radial SVG Lines */}
+                <svg viewBox="0 0 300 300" className="h-64 w-64 sm:h-72 sm:w-72" aria-hidden="true">
+                  {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg, idx) => {
+                    const rad = (deg * Math.PI) / 180;
+                    const r = idx % 2 === 0 ? 120 : 88;
+                    const x2 = 150 + r * Math.cos(rad);
+                    const y2 = 150 + r * Math.sin(rad);
+                    return (
+                      <g key={deg}>
+                        <line
+                          x1="150"
+                          y1="150"
+                          x2={x2}
+                          y2={y2}
+                          stroke="#29D7A3"
+                          strokeOpacity="0.3"
+                          strokeWidth="1.2"
+                        />
+                        <circle
+                          cx={x2}
+                          cy={y2}
+                          r="11"
+                          fill="#0B1B2E"
+                          stroke={idx % 2 === 0 ? "#29D7A3" : "#4FAEF0"}
+                          strokeWidth="1.5"
+                        />
+                        <circle cx={x2} cy={y2 - 2} r="3" fill="#FFFFFF" fillOpacity="0.85" />
+                        <path
+                          d={`M ${x2 - 5} ${y2 + 5} Q ${x2} ${y2 + 1} ${x2 + 5} ${y2 + 5}`}
+                          stroke="#FFFFFF"
+                          strokeOpacity="0.85"
+                          strokeWidth="1.5"
+                          fill="none"
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {/* Center Glowing WhatsApp Hub */}
+                <div className="absolute flex h-16 w-16 items-center justify-center rounded-full bg-[#29D7A3]/25 ring-4 ring-[#29D7A3]/30 shadow-[0_0_40px_rgba(41,215,163,0.45)]">
                   <ChannelIcon channel="whatsapp" className="h-8 w-8" />
                 </div>
-                <p className="mt-4 text-sm font-bold text-[#0B1B2E]">
-                  {msgType === "marketing" ? "Marketing Broadcast Ready" : "Utility Alert Ready"}
-                </p>
-                <p className="mt-1 max-w-sm text-xs text-[#4A5A6E]">
-                  Approved templates deliver directly to opted-in customers with real-time read and click tracking.
-                </p>
               </div>
             </div>
           </div>
