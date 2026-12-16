@@ -11,6 +11,7 @@ import { DemoBanner } from "@/components/DemoBanner";
 import { WhatsAppMarketingView } from "@/components/whatsapp/WhatsAppMarketingView";
 import { InstagramAutomationView } from "@/components/instagram/InstagramAutomationView";
 import { FacebookMessengerView } from "@/components/facebook/FacebookMessengerView";
+import { RcsMessagingView } from "@/components/rcs/RcsMessagingView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -45,6 +46,9 @@ export default async function ServiceDetailPage({
   }
   if (slug === "facebook-messenger") {
     return <FacebookMessengerView />;
+  }
+  if (slug === "rcs-messaging") {
+    return <RcsMessagingView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
