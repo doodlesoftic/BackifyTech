@@ -1,0 +1,663 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  CheckCircle2,
+  CheckCheck,
+  ArrowRight,
+  Send,
+  Users,
+  Bot,
+  Inbox,
+  ShoppingCart,
+  Target,
+  CreditCard,
+  Megaphone,
+} from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ChannelIcon } from "@/components/ChannelIcon";
+import { FaqAccordion } from "@/components/FaqAccordion";
+
+const TOOLKIT_TABS = [
+  {
+    id: "broadcast",
+    label: "Broadcast to your full list",
+    desc: "Send offers to every opted-in customer, schedule campaigns and retarget who clicked.",
+    icon: Megaphone,
+    previewTitle: "Weekend Sale • broadcast",
+    previewBody: "Hi {{name}}, flat 20% off this weekend",
+    previewCta: "Shop now",
+    stats: [
+      { label: "Sent", value: "4,820" },
+      { label: "Read", value: "3,910" },
+      { label: "Clicked", value: "640" },
+    ],
+  },
+  {
+    id: "chatbot",
+    label: "Chatbot flows",
+    desc: "Answer FAQs, qualify leads and collect booking details 24/7 without manual effort.",
+    icon: Bot,
+    previewTitle: "Booking Flow • automated",
+    previewBody: "Which day works best for your visit?",
+    previewCta: "Pick a slot",
+    stats: [
+      { label: "Started", value: "1,240" },
+      { label: "Completed", value: "980" },
+      { label: "Handed over", value: "145" },
+    ],
+  },
+  {
+    id: "inbox",
+    label: "Team inbox",
+    desc: "Bring sales, support and accounts onto one WhatsApp number with clear ownership.",
+    icon: Inbox,
+    previewTitle: "Shared Inbox • 3 agents online",
+    previewBody: "Assigned to Sales • Full order history attached",
+    previewCta: "Reply now",
+    stats: [
+      { label: "Open", value: "28" },
+      { label: "Assigned", value: "24" },
+      { label: "Resolved", value: "312" },
+    ],
+  },
+  {
+    id: "cart",
+    label: "Cart recovery",
+    desc: "Nudge shoppers who left items behind with a polite reminder and 1-tap checkout link.",
+    icon: ShoppingCart,
+    previewTitle: "Cart Reminder • 2h delay",
+    previewBody: "Your Linen Kurta Set is still reserved for you.",
+    previewCta: "Complete order",
+    stats: [
+      { label: "Reminded", value: "860" },
+      { label: "Opened", value: "790" },
+      { label: "Recovered", value: "194" },
+    ],
+  },
+  {
+    id: "ads",
+    label: "Click-to-WhatsApp ads",
+    desc: "Turn Instagram and Facebook ad clicks directly into qualified WhatsApp conversations.",
+    icon: Target,
+    previewTitle: "Ad-to-Chat • Meta",
+    previewBody: "Thanks for tapping our ad! What are you looking for?",
+    previewCta: "View catalogue",
+    stats: [
+      { label: "Clicks", value: "2,150" },
+      { label: "Chats", value: "1,420" },
+      { label: "Qualified", value: "510" },
+    ],
+  },
+  {
+    id: "payments",
+    label: "Payments in chat",
+    desc: "Share payment links for cash-on-delivery confirmation or instant prepaid checkout.",
+    icon: CreditCard,
+    previewTitle: "Payment Link • Order #1042",
+    previewBody: "Pay securely via UPI or card to confirm dispatch.",
+    previewCta: "Pay now",
+    stats: [
+      { label: "Links sent", value: "640" },
+      { label: "Paid", value: "485" },
+      { label: "Confirmed", value: "485" },
+    ],
+  },
+];
+
+const WHATSAPP_FAQS = [
+  {
+    q: "What is the WhatsApp Business API?",
+    a: "It is the official WhatsApp Business Platform for growing businesses to send approved templates, run automated chat flows, and manage replies in a shared team inbox.",
+  },
+  {
+    q: "How is it different from the free WhatsApp Business app?",
+    a: "The free app is built for one phone. The official Business Platform lets your whole team reply from one number, run scheduled broadcasts to opted-in lists, and connect to your store or CRM.",
+  },
+  {
+    q: "How many messages can I send in a day?",
+    a: "Meta sets a daily messaging limit for new numbers that scales up automatically as you send relevant, high-quality messages to opted-in customers.",
+  },
+  {
+    q: "Do I need a developer to set it up?",
+    a: "No. BackifyTech guides you through business verification, template approval, and your first automated flows with no coding required.",
+  },
+  {
+    q: "What does each message cost?",
+    a: "Meta applies per-conversation or per-message charges based on message category and recipient country. We show these transparently and separately from our service fee.",
+  },
+  {
+    q: "How is the plan billed?",
+    a: "Your BackifyTech plan is sized to your channels and volume, and agreed in writing before you launch.",
+  },
+];
+
+export function WhatsAppMarketingView() {
+  const [activeTab, setActiveTab] = useState(0);
+  const [msgType, setMsgType] = useState<"marketing" | "utility">("marketing");
+  const currentTab = TOOLKIT_TABS[activeTab];
+
+  return (
+    <>
+      {/* 1. HERO (White Theme) */}
+      <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: "WhatsApp Marketing" },
+            ]}
+          />
+
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E6ECF2] bg-[#EEFBF7] px-3.5 py-1.5 text-xs font-semibold text-[#0F7A5A]">
+                <ChannelIcon channel="whatsapp" className="h-4 w-4" />
+                <span>WHATSAPP MARKETING</span>
+              </div>
+
+              <h1 className="mt-5 text-[clamp(36px,4.8vw,58px)] font-bold leading-[1.08] tracking-tight text-[#0B1B2E]">
+                WhatsApp marketing that reaches{" "}
+                <span className="brand-gradient-text">every customer.</span> In one click.
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5A6E] sm:text-lg">
+                Send offers, launches and reminders to your opted-in list. See who read and clicked, then follow up from one shared inbox.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/book-a-demo"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#29D7A3] px-7 py-3 text-base font-semibold text-[#0B1B2E] transition-all hover:bg-[#22c493]"
+                >
+                  <span>Book a Demo</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#E6ECF2] bg-white px-6 py-3 text-base font-semibold text-[#0B1B2E] hover:bg-[#F6F8FA]"
+                >
+                  See plans
+                </Link>
+              </div>
+
+              <div className="mt-7 flex flex-wrap gap-5 text-xs font-medium text-[#4A5A6E]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0F7A5A]" />
+                  Official Business Platform
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0F7A5A]" />
+                  Template approval support
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#0F7A5A]" />
+                  No coding required
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Phone Chat Mockup + Floating Cards (No person photo) */}
+            <div className="relative lg:col-span-6">
+              <div className="relative mx-auto max-w-[480px] rounded-3xl border border-[#E6ECF2] bg-[#F6F8FA] p-6 sm:p-8">
+                <div
+                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl opacity-45 blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 30% 30%, #29D7A3 0%, transparent 60%), radial-gradient(circle at 75% 75%, #4FAEF0 0%, transparent 60%)",
+                  }}
+                />
+
+                {/* Floating Stat Top */}
+                <div className="animate-float-slow mb-4 flex items-center justify-between rounded-2xl border border-[#E6ECF2] bg-white px-4 py-3 shadow-sm">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F7A5A]">
+                      Broadcast &bull; Weekend Sale
+                    </p>
+                    <p className="text-sm font-bold text-[#0B1B2E]">
+                      Sent to 4,820 customers
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-[#EEFBF7] px-2.5 py-1 text-[10px] font-semibold text-[#0F7A5A]">
+                    Sample data
+                  </span>
+                </div>
+
+                {/* Phone Frame */}
+                <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[32px] border-[5px] border-[#0B1B2E] bg-[#ECE5DD] shadow-xl">
+                  <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
+                    <div className="flex items-center gap-2.5">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#29D7A3] text-xs font-bold text-[#0B1B2E]">
+                        BT
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold">BackifyTech Store</p>
+                        <p className="text-[10px] text-white/80">Official Business</p>
+                      </div>
+                    </div>
+                    <span className="text-[9px] bg-white/15 px-1.5 py-0.5 rounded">Sample</span>
+                  </div>
+
+                  <div className="p-3.5 space-y-2.5 text-xs">
+                    <div className="rounded-xl bg-white p-3 shadow-xs">
+                      <p className="font-bold text-[#0B1B2E]">Weekend Sale is live!</p>
+                      <p className="mt-1 text-[#4A5A6E]">
+                        20% off new arrivals for opted-in members.
+                      </p>
+                      <div className="mt-2 border-t border-[#E6ECF2] pt-2 text-center font-semibold text-[#1B6FB5]">
+                        View offer
+                      </div>
+                    </div>
+                    <div className="ml-auto w-fit rounded-xl rounded-tr-sm bg-[#DCF8C6] px-3 py-2 text-[#0B1B2E]">
+                      Send one in Medium please!
+                    </div>
+                    <div className="rounded-xl bg-white p-2.5 shadow-xs">
+                      <p className="text-[#0B1B2E]">Done! Here is your payment link.</p>
+                      <div className="mt-1 flex justify-end">
+                        <CheckCheck className="h-3.5 w-3.5 text-[#1B6FB5]" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ONE CLICK BROADCAST (Dark Section #1) */}
+      <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
+              One Click Broadcast
+            </span>
+            <h2 className="mt-4 text-[clamp(30px,4vw,44px)] font-bold leading-tight">
+              One click. <span className="text-[#29D7A3]">Every customer</span> gets your message.
+            </h2>
+            <p className="mt-3 text-sm text-slate-300 sm:text-base">
+              Upload your opted-in contacts once. Hit send, and every customer gets your offer on WhatsApp with their own name on it.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="rounded-2xl bg-white p-6 text-[#0B1B2E] shadow-xl">
+                <div className="flex items-center justify-between border-b border-[#E6ECF2] pb-3 text-xs">
+                  <span className="font-bold">New broadcast: Weekend Sale</span>
+                  <span className="rounded-full bg-[#EFF8FE] px-2.5 py-0.5 font-semibold text-[#1B6FB5]">
+                    Sample data
+                  </span>
+                </div>
+                <div className="mt-4 space-y-2.5 text-xs">
+                  {[
+                    { name: "Riya Sharma", tag: "Repeat buyer" },
+                    { name: "Arjun Mehta", tag: "Pune" },
+                    { name: "Neha Kapoor", tag: "VIP" },
+                    { name: "Vikram Singh", tag: "New lead" },
+                  ].map((c) => (
+                    <div
+                      key={c.name}
+                      className="flex items-center justify-between rounded-lg bg-[#F6F8FA] px-3 py-2"
+                    >
+                      <span className="font-semibold">{c.name}</span>
+                      <span className="rounded bg-white px-2 py-0.5 text-[10px] font-medium text-[#0F7A5A] border border-[#E6ECF2]">
+                        {c.tag}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-[#E6ECF2] pt-3">
+                  <span className="text-xs font-semibold text-[#4A5A6E]">
+                    Audience: 4,820 contacts
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#29D7A3] px-4 py-1.5 text-xs font-bold text-[#0B1B2E]">
+                    <Send className="h-3.5 w-3.5" />
+                    Send now
+                  </span>
+                </div>
+              </div>
+
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">Upload once.</strong> Excel, CSV or connect your store and Google Sheets.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">Send rich messages.</strong> Images, coupon codes, buttons and payment links.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">See who read and clicked.</strong> Retarget them in the next send.</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Right: 3 Fanned Phone Mockups */}
+            <div className="lg:col-span-6 flex items-center justify-center gap-3 sm:gap-4">
+              {["Riya", "Arjun", "Neha"].map((name, i) => (
+                <div
+                  key={name}
+                  className={`w-1/3 max-w-[170px] overflow-hidden rounded-2xl border-2 border-white/20 bg-[#ECE5DD] text-[#0B1B2E] shadow-xl ${
+                    i === 1 ? "-translate-y-4 scale-105 z-10" : "opacity-90"
+                  }`}
+                >
+                  <div className="bg-[#075E54] px-2.5 py-2 text-[10px] font-bold text-white">
+                    BackifyTech
+                  </div>
+                  <div className="p-2.5 text-[10px]">
+                    <div className="rounded-lg bg-white p-2 shadow-xs">
+                      <p className="font-bold">Hi {name},</p>
+                      <p className="mt-1 text-[#4A5A6E]">Your weekend offer is ready.</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. LAUNCH CONTROL (White Theme) */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-[#EEFBF7] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F7A5A]">
+              Launch Control
+            </span>
+            <h2 className="mt-4 text-[clamp(30px,4vw,44px)] font-bold text-[#0B1B2E]">
+              Press one button. <span className="brand-gradient-text">Reach every customer.</span>
+            </h2>
+            <p className="mt-3 text-sm text-[#4A5A6E] sm:text-base">
+              Pick your audience segment and message category. Review estimated Meta charges before you launch.
+            </p>
+          </div>
+
+          <div className="card-surface mx-auto mt-12 max-w-[1040px] p-6 sm:p-10">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5 space-y-5">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#4A5A6E]">
+                    Customers on your list (Sample data)
+                  </p>
+                  <p className="mt-1 text-3xl font-bold text-[#0B1B2E]">5,000</p>
+                  <div className="mt-2 h-2 w-full rounded-full bg-[#E6ECF2]">
+                    <div className="h-2 w-2/3 rounded-full bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0]" />
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#4A5A6E] mb-2">
+                    Message Type
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMsgType("marketing")}
+                      className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                        msgType === "marketing"
+                          ? "border-[#29D7A3] bg-[#EEFBF7] text-[#0B1B2E]"
+                          : "border-[#E6ECF2] bg-white text-[#4A5A6E]"
+                      }`}
+                    >
+                      Marketing offer
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMsgType("utility")}
+                      className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+                        msgType === "utility"
+                          ? "border-[#29D7A3] bg-[#EEFBF7] text-[#0B1B2E]"
+                          : "border-[#E6ECF2] bg-white text-[#4A5A6E]"
+                      }`}
+                    >
+                      Order update
+                    </button>
+                  </div>
+                </div>
+
+                <Link
+                  href="/book-a-demo"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#29D7A3] px-5 py-2.5 text-sm font-semibold text-[#0B1B2E] hover:bg-[#22c493]"
+                >
+                  Launch my first campaign <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col items-center justify-center rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-8 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#29D7A3]/20 border border-[#29D7A3]">
+                  <ChannelIcon channel="whatsapp" className="h-8 w-8" />
+                </div>
+                <p className="mt-4 text-sm font-bold text-[#0B1B2E]">
+                  {msgType === "marketing" ? "Marketing Broadcast Ready" : "Utility Alert Ready"}
+                </p>
+                <p className="mt-1 max-w-sm text-xs text-[#4A5A6E]">
+                  Approved templates deliver directly to opted-in customers with real-time read and click tracking.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. TEAM INBOX (Dark Section #2) */}
+      <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
+                Team Inbox
+              </span>
+              <h2 className="mt-4 text-[clamp(30px,4vw,44px)] font-bold leading-tight">
+                One WhatsApp number. <span className="text-[#4FAEF0]">Your whole team replies.</span>
+              </h2>
+              <p className="mt-4 text-base text-slate-300">
+                No more passing one phone around. Every customer chat comes into one shared inbox, and each chat goes to the right person.
+              </p>
+
+              <ul className="mt-6 space-y-3 text-sm text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">Everyone logs in.</strong> Sales, support and accounts reply from the same number.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">Chats get assigned.</strong> Each chat has one owner, so no customer is missed.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#29D7A3]" />
+                  <span><strong className="text-white">Full history stays.</strong> Tags, notes and past orders sit next to every chat.</span>
+                </li>
+              </ul>
+
+              <div className="mt-8">
+                <Link
+                  href="/book-a-demo"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#29D7A3] px-6 py-3 text-sm font-semibold text-[#0B1B2E] hover:bg-[#22c493]"
+                >
+                  Bring my team on one number <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-2xl bg-white p-6 text-[#0B1B2E] shadow-2xl">
+                <div className="flex items-center justify-between border-b border-[#E6ECF2] pb-3">
+                  <div className="flex items-center gap-2.5">
+                    <ChannelIcon channel="whatsapp" className="h-5 w-5" />
+                    <div>
+                      <p className="text-xs font-bold">Your business number</p>
+                      <p className="text-[10px] text-[#4A5A6E]">Shared team inbox</p>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#EEFBF7] px-2.5 py-1 text-[10px] font-semibold text-[#0F7A5A]">
+                    3 agents online &bull; Sample data
+                  </span>
+                </div>
+
+                <div className="mt-4 divide-y divide-[#E6ECF2] text-xs">
+                  {[
+                    { initials: "RS", name: "Riya Sharma", msg: "Do you have this in size M?", owner: "Neha • Sales", bg: "bg-[#EEFBF7] text-[#0F7A5A]" },
+                    { initials: "AM", name: "Arjun Mehta", msg: "My order has not arrived yet", owner: "Amit • Support", bg: "bg-[#EFF8FE] text-[#1B6FB5]" },
+                    { initials: "SR", name: "Sunrise Retail", msg: "Please send the GST invoice", owner: "Pooja • Accounts", bg: "bg-[#F6F8FA] text-[#0B1B2E]" },
+                  ].map((row) => (
+                    <div key={row.name} className="flex items-center justify-between py-3">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1B2E] text-[11px] font-bold text-white">
+                          {row.initials}
+                        </div>
+                        <div>
+                          <p className="font-bold">{row.name}</p>
+                          <p className="text-[#4A5A6E]">{row.msg}</p>
+                        </div>
+                      </div>
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${row.bg}`}>
+                        {row.owner}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FULL WHATSAPP TOOLKIT (White Theme) */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-[#EEFBF7] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0F7A5A]">
+              Everything in one place
+            </span>
+            <h2 className="mt-4 text-[clamp(30px,4vw,44px)] font-bold text-[#0B1B2E]">
+              Not just an API. <span className="brand-gradient-text">A full WhatsApp toolkit.</span>
+            </h2>
+          </div>
+
+          <div className="card-surface mx-auto mt-12 max-w-[1100px] p-5 sm:p-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-5 space-y-2">
+                {TOOLKIT_TABS.map((tab, idx) => {
+                  const Icon = tab.icon;
+                  const active = idx === activeTab;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(idx)}
+                      className={`flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition-all ${
+                        active
+                          ? "border-[#29D7A3] bg-[#EEFBF7]"
+                          : "border-transparent hover:bg-[#F6F8FA]"
+                      }`}
+                    >
+                      <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${active ? "text-[#0F7A5A]" : "text-[#4A5A6E]"}`} />
+                      <div>
+                        <p className="text-sm font-bold text-[#0B1B2E]">{tab.label}</p>
+                        {active && (
+                          <p className="mt-1 text-xs leading-relaxed text-[#4A5A6E]">{tab.desc}</p>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="lg:col-span-7 flex flex-col justify-center rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-6">
+                <div className="rounded-xl border border-[#E6ECF2] bg-white p-5 shadow-xs">
+                  <p className="text-xs font-bold text-[#0F7A5A]">{currentTab.previewTitle}</p>
+                  <p className="mt-2 text-sm font-medium text-[#0B1B2E]">{currentTab.previewBody}</p>
+                  <div className="mt-3 border-t border-[#E6ECF2] pt-2.5 text-center text-xs font-semibold text-[#1B6FB5]">
+                    {currentTab.previewCta}
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-3 gap-3">
+                  {currentTab.stats.map((s) => (
+                    <div key={s.label} className="rounded-xl border border-[#E6ECF2] bg-white p-3 text-center">
+                      <p className="text-[11px] text-[#4A5A6E]">{s.label}</p>
+                      <p className="mt-0.5 text-lg font-bold text-[#0B1B2E]">{s.value}</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-center text-[10px] font-medium text-[#4A5A6E]">
+                  Sample data
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. GO LIVE IN 3 SIMPLE STEPS (Dark Section #3) */}
+      <section className="bg-[#0B1B2E] py-16 lg:py-24 text-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#29D7A3]">
+              How it works
+            </span>
+            <h2 className="mt-4 text-[clamp(30px,4vw,44px)] font-bold">
+              Go live in <span className="text-[#29D7A3]">3 simple steps.</span>
+            </h2>
+          </div>
+
+          <div className="mx-auto mt-12 max-w-[1040px] rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-10">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              {[
+                { step: "1", tag: "Day 1", title: "Pick your plan", desc: "Choose the channels and monthly volume that fit your business." },
+                { step: "2", tag: "Onboarding call", title: "We set it up with you", desc: "Our team connects your WhatsApp Business Platform and templates." },
+                { step: "3", tag: "Right after setup", title: "Send your first offer", desc: "Upload opted-in contacts, pick an approved template, and hit send." },
+              ].map((s) => (
+                <div key={s.step}>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#29D7A3] text-sm font-bold text-[#0B1B2E]">
+                    {s.step}
+                  </div>
+                  <span className="mt-4 inline-block rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#29D7A3]">
+                    {s.tag}
+                  </span>
+                  <h3 className="mt-2 text-lg font-bold text-white">{s.title}</h3>
+                  <p className="mt-1.5 text-sm text-slate-300">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 rounded-xl border border-[#29D7A3]/40 bg-[#29D7A3]/10 px-4 py-3 text-sm font-medium text-[#29D7A3]">
+              &#10003; That is it. You are selling on WhatsApp.
+            </div>
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/book-a-demo"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#29D7A3] px-7 py-3 text-base font-semibold text-[#0B1B2E] hover:bg-[#22c493]"
+            >
+              Book a Demo <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. BEFORE YOU BUY FAQ (White Theme) */}
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[900px] px-4 sm:px-6 lg:px-8">
+          <h2 className="mb-10 text-center text-[clamp(30px,4vw,42px)] font-bold text-[#0B1B2E]">
+            Before you buy
+          </h2>
+          <FaqAccordion items={WHATSAPP_FAQS} />
+          <div className="mt-10 text-center">
+            <Link
+              href="/book-a-demo"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#29D7A3] px-7 py-3 text-base font-semibold text-[#0B1B2E] hover:bg-[#22c493]"
+            >
+              Get started today <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

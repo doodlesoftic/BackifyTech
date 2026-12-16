@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ChannelIcon } from "@/components/ChannelIcon";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { DemoBanner } from "@/components/DemoBanner";
+import { WhatsAppMarketingView } from "@/components/whatsapp/WhatsAppMarketingView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -19,6 +20,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "whatsapp-marketing") {
+    return <WhatsAppMarketingView />;
+  }
   const service = SERVICE_DETAILS[slug];
   if (!service) return {};
   return {
@@ -34,6 +38,9 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "whatsapp-marketing") {
+    return <WhatsAppMarketingView />;
+  }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
 
