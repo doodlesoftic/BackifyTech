@@ -7,6 +7,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ChannelIcon } from "@/components/ChannelIcon";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { DemoBanner } from "@/components/DemoBanner";
+import { HealthcareView } from "@/components/industries/HealthcareView";
+import { SalonsSpasView } from "@/components/industries/SalonsSpasView";
 
 export function generateStaticParams() {
   return Object.keys(INDUSTRY_DETAILS).map((slug) => ({ slug }));
@@ -33,6 +35,12 @@ export default async function IndustryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "healthcare") {
+    return <HealthcareView />;
+  }
+  if (slug === "salons-spas") {
+    return <SalonsSpasView />;
+  }
   const industry = INDUSTRY_DETAILS[slug];
   if (!industry) notFound();
 
