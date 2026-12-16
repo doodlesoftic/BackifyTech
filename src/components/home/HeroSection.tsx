@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCheck, ArrowRight, Sparkles } from "lucide-react";
+import { CheckCheck, ArrowRight, Sparkles, Megaphone, TrendingUp, BarChart3, Send } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { HOME_CONTENT } from "@/data/home";
 import { ChannelIcon } from "@/components/ChannelIcon";
 
@@ -59,19 +60,26 @@ export function HeroSection() {
         style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
       />
 
-      {/* Floating Channel Icons */}
-      <div className="pointer-events-none hidden lg:block">
-        <div className="animate-float-slow absolute left-10 top-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+      {/* Floating Digital Marketing & Social Media Icons (outer margins, never overlapping text) */}
+      <div className="pointer-events-none hidden xl:block">
+        <div className="animate-float-slow absolute left-8 top-16 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
           <ChannelIcon channel="whatsapp" className="h-6 w-6" />
         </div>
-        <div className="animate-float-delayed absolute right-12 top-24 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
-          <ChannelIcon channel="instagram" className="h-6 w-6" />
+        <div className="animate-float-delayed absolute left-24 top-48 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <Megaphone className="h-5 w-5 text-[#29D7A3]" />
         </div>
-        <div className="animate-float-delayed absolute left-16 bottom-32 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+        <div className="animate-float-slow absolute left-10 bottom-28 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
           <ChannelIcon channel="facebook" className="h-5 w-5" />
         </div>
-        <div className="animate-float-slow absolute right-16 bottom-36 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
-          <ChannelIcon channel="rcs" className="h-5 w-5" />
+
+        <div className="animate-float-delayed absolute right-8 top-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <ChannelIcon channel="instagram" className="h-6 w-6" />
+        </div>
+        <div className="animate-float-slow absolute right-24 top-52 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <TrendingUp className="h-5 w-5 text-[#4FAEF0]" />
+        </div>
+        <div className="animate-float-delayed absolute right-10 bottom-32 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md shadow-lg">
+          <BarChart3 className="h-5 w-5 text-[#29D7A3]" />
         </div>
       </div>
 
@@ -85,11 +93,19 @@ export function HeroSection() {
 
           <h1 className="mt-6 text-[clamp(36px,5vw,64px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
             Automate{" "}
-            <span
-              key={HERO_CHANNELS[channelIdx]}
-              className="inline-block bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0] bg-clip-text text-transparent transition-all duration-300"
-            >
-              {HERO_CHANNELS[channelIdx]}
+            <span className="relative inline-flex min-w-[190px] justify-center align-baseline sm:min-w-[260px]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={HERO_CHANNELS[channelIdx]}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="inline-block bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0] bg-clip-text text-transparent"
+                >
+                  {HERO_CHANNELS[channelIdx]}
+                </motion.span>
+              </AnimatePresence>
             </span>{" "}
             conversations that convert
           </h1>
