@@ -10,6 +10,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { DemoBanner } from "@/components/DemoBanner";
 import { WhatsAppMarketingView } from "@/components/whatsapp/WhatsAppMarketingView";
 import { InstagramAutomationView } from "@/components/instagram/InstagramAutomationView";
+import { FacebookMessengerView } from "@/components/facebook/FacebookMessengerView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -41,6 +42,9 @@ export default async function ServiceDetailPage({
   }
   if (slug === "instagram-automation") {
     return <InstagramAutomationView />;
+  }
+  if (slug === "facebook-messenger") {
+    return <FacebookMessengerView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
