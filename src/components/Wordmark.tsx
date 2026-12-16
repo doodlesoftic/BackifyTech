@@ -10,7 +10,7 @@ export function Wordmark({
   return (
     <Link
       href="/"
-      className={`inline-flex items-center text-xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A5A] rounded-md ${
+      className={`inline-flex items-center text-2xl font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7A5A] rounded-md ${
         dark ? "text-white" : "text-[#0B1B2E]"
       } ${className}`}
       aria-label="BackifyTech Home"
