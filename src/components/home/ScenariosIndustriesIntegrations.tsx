@@ -364,54 +364,104 @@ export function IndustriesSection() {
   );
 }
 
+const INTEGRATION_NODES = [
+  {
+    name: "Online Store",
+    examples: "Shopify & WooCommerce",
+    icon: Store,
+    color: "text-[#29D7A3]",
+  },
+  {
+    name: "Spreadsheet",
+    examples: "Google Sheets & CSV",
+    icon: FileSpreadsheet,
+    color: "text-[#4FAEF0]",
+  },
+  {
+    name: "CRM",
+    examples: "HubSpot, Zoho & Leads",
+    icon: Users,
+    color: "text-[#29D7A3]",
+  },
+  {
+    name: "Booking System",
+    examples: "Calendars & Clinic Desks",
+    icon: Calendar,
+    color: "text-[#4FAEF0]",
+  },
+];
+
 export function IntegrationsSection() {
   const { integrations } = HOME_CONTENT;
-  const icons = [Store, FileSpreadsheet, Users, Calendar];
 
   return (
-    <section className="bg-[#F6F8FA] py-16 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-[#0B1B2E] py-16 lg:py-28 text-white">
+      <div
+        className="pointer-events-none absolute -right-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full opacity-15 blur-3xl"
+        style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
+      />
+
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <span className="text-sm font-bold text-[#0F7A5A]">
-              {integrations.number}
+            <span className="text-sm font-bold text-[#29D7A3]">
+              {integrations.number} INTEGRATIONS
             </span>
-            <h2 className="mt-2 text-[clamp(30px,4vw,44px)] font-bold leading-tight tracking-tight text-[#0B1B2E]">
+            <h2 className="mt-2 text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-tight text-white">
               {integrations.heading}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#4A5A6E] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               {integrations.body}
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-slate-300">
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5">
+                Two-way order &amp; lead sync
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5">
+                Confirmed during your demo
+              </span>
+            </div>
+            <div className="mt-8">
               <Link
                 href="/book-a-demo"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#E6ECF2] bg-white px-6 py-2.5 text-sm font-semibold text-[#0B1B2E] transition-colors hover:bg-[#EEFBF7]"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#29D7A3] px-6 py-3 text-sm font-semibold text-[#0B1B2E] transition-colors hover:bg-[#22c493]"
               >
-                Ask about your stack
+                <span>Ask about your stack</span>
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="card-surface relative overflow-hidden p-6 sm:p-10">
-              <div className="flex flex-col items-center justify-center gap-6">
-                <div className="rounded-full border border-[#29D7A3] bg-[#EEFBF7] px-5 py-2.5 text-sm font-bold text-[#0B1B2E] shadow-xs">
-                  BackifyTech Hub
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-6 sm:p-10 backdrop-blur-md">
+              <div className="flex flex-col items-center justify-center gap-8">
+                {/* Center Hub */}
+                <div className="relative flex items-center gap-2.5 rounded-full border border-[#29D7A3]/60 bg-[#29D7A3]/15 px-6 py-3 text-sm font-bold text-white shadow-[0_0_30px_rgba(41,215,163,0.2)]">
+                  <span className="h-2.5 w-2.5 animate-ping rounded-full bg-[#29D7A3]" />
+                  <span>BackifyTech Hub</span>
                 </div>
 
-                <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-4">
-                  {integrations.nodes.map((node, idx) => {
-                    const Icon = icons[idx];
+                {/* 4 Animated Integration Nodes */}
+                <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {INTEGRATION_NODES.map((node, idx) => {
+                    const Icon = node.icon;
                     return (
                       <div
-                        key={node}
-                        className="flex flex-col items-center rounded-xl border border-[#E6ECF2] bg-[#F6F8FA] p-4 text-center"
+                        key={node.name}
+                        className="group flex flex-col items-center rounded-2xl border border-white/10 bg-white/5 p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#29D7A3]/60 hover:bg-white/10"
                       >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-[#E6ECF2] text-[#1B6FB5]">
-                          <Icon className="h-5 w-5" />
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-[#0B1B2E] ${node.color} ${
+                            idx % 2 === 0 ? "animate-float-slow" : "animate-float-delayed"
+                          }`}
+                        >
+                          <Icon className="h-6 w-6" />
                         </div>
-                        <span className="mt-2.5 text-xs font-semibold text-[#0B1B2E]">
-                          {node}
+                        <span className="mt-3.5 text-sm font-bold text-white">
+                          {node.name}
+                        </span>
+                        <span className="mt-1 text-[11px] text-slate-300">
+                          {node.examples}
                         </span>
                       </div>
                     );
