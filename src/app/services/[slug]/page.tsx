@@ -14,6 +14,7 @@ import { FacebookMessengerView } from "@/components/facebook/FacebookMessengerVi
 import { RcsMessagingView } from "@/components/rcs/RcsMessagingView";
 import { SmsMarketingView } from "@/components/sms/SmsMarketingView";
 import { AiCallingView } from "@/components/ai-calling/AiCallingView";
+import { EcommerceAutomationView } from "@/components/ecommerce/EcommerceAutomationView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -57,6 +58,9 @@ export default async function ServiceDetailPage({
   }
   if (slug === "ai-calling" || slug === "ai-voice-call") {
     return <AiCallingView />;
+  }
+  if (slug === "ecommerce-automation") {
+    return <EcommerceAutomationView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
