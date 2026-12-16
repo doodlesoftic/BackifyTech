@@ -199,15 +199,16 @@ export function WhatsAppMarketingView() {
               </div>
             </div>
 
-            {/* Right: Phone Chat Mockup + Floating Cards (No person photo) */}
+            {/* Right: Rich Dark Gradient Stage + Phone Chat Mockup */}
             <div className="relative lg:col-span-6">
-              <div className="relative mx-auto max-w-[480px] rounded-3xl border border-[#E6ECF2] bg-[#F6F8FA] p-6 sm:p-8">
+              <div className="relative mx-auto max-w-[480px] overflow-hidden rounded-3xl border border-[#0B1B2E]/10 bg-gradient-to-br from-[#0B1B2E] via-[#0F2942] to-[#0B1B2E] p-6 sm:p-8 shadow-[0_24px_60px_rgba(11,27,46,0.18)]">
                 <div
-                  className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl opacity-45 blur-3xl"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 30% 30%, #29D7A3 0%, transparent 60%), radial-gradient(circle at 75% 75%, #4FAEF0 0%, transparent 60%)",
-                  }}
+                  className="pointer-events-none absolute -top-16 -left-16 h-64 w-64 rounded-full opacity-35 blur-3xl"
+                  style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
+                />
+                <div
+                  className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 rounded-full opacity-30 blur-3xl"
+                  style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
                 />
 
                 {/* Floating Stat Top */}
@@ -606,8 +607,16 @@ export function WhatsAppMarketingView() {
                 })}
               </div>
 
-              <div className="lg:col-span-7 flex flex-col justify-center rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-6">
-                <div className="rounded-xl border border-[#E6ECF2] bg-white p-5 shadow-xs">
+              <div className="lg:col-span-7 relative flex flex-col justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1B2E] via-[#0F2942] to-[#0B1B2E] p-6 sm:p-8">
+                <div
+                  className="pointer-events-none absolute -top-12 right-0 h-56 w-56 rounded-full opacity-30 blur-3xl"
+                  style={{ background: "radial-gradient(circle, #29D7A3 0%, transparent 70%)" }}
+                />
+                <div
+                  className="pointer-events-none absolute -bottom-12 left-0 h-56 w-56 rounded-full opacity-25 blur-3xl"
+                  style={{ background: "radial-gradient(circle, #4FAEF0 0%, transparent 70%)" }}
+                />
+                <div className="relative z-10 rounded-xl border border-white/15 bg-white p-5 shadow-lg">
                   <p className="text-xs font-bold text-[#0F7A5A]">{currentTab.previewTitle}</p>
                   <p className="mt-2 text-sm font-medium text-[#0B1B2E]">{currentTab.previewBody}</p>
                   <div className="mt-3 border-t border-[#E6ECF2] pt-2.5 text-center text-xs font-semibold text-[#1B6FB5]">
@@ -615,15 +624,15 @@ export function WhatsAppMarketingView() {
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-3">
+                <div className="relative z-10 mt-4 grid grid-cols-3 gap-3">
                   {currentTab.stats.map((s) => (
-                    <div key={s.label} className="rounded-xl border border-[#E6ECF2] bg-white p-3 text-center">
+                    <div key={s.label} className="rounded-xl border border-white/15 bg-white p-3 text-center shadow-md">
                       <p className="text-[11px] text-[#4A5A6E]">{s.label}</p>
                       <p className="mt-0.5 text-lg font-bold text-[#0B1B2E]">{s.value}</p>
                     </div>
                   ))}
                 </div>
-                <p className="mt-3 text-center text-[10px] font-medium text-[#4A5A6E]">
+                <p className="relative z-10 mt-3 text-center text-[10px] font-medium text-slate-300">
                   Sample data
                 </p>
               </div>
