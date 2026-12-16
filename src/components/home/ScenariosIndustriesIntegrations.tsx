@@ -22,13 +22,13 @@ export function ScenariosSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {scenarios.items.map((item, idx) => {
             const isAccent = idx === 1;
             return (
               <div
                 key={item.id}
-                className={`group relative overflow-hidden rounded-2xl border p-5 transition-all duration-200 ${
+                className={`group relative overflow-hidden rounded-2xl border p-4 transition-all duration-200 ${
                   isAccent
                     ? "border-[#0F7A5A]/30 bg-gradient-to-br from-[#0B1B2E] via-[#0F3B3E] to-[#0F7A5A] text-white shadow-[0_12px_32px_rgba(11,27,46,0.14)]"
                     : "card-surface"
