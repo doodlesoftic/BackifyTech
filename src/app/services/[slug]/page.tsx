@@ -15,6 +15,7 @@ import { RcsMessagingView } from "@/components/rcs/RcsMessagingView";
 import { SmsMarketingView } from "@/components/sms/SmsMarketingView";
 import { AiCallingView } from "@/components/ai-calling/AiCallingView";
 import { EcommerceAutomationView } from "@/components/ecommerce/EcommerceAutomationView";
+import { RestaurantAutomationView } from "@/components/restaurant/RestaurantAutomationView";
 
 export function generateStaticParams() {
   return Object.keys(SERVICE_DETAILS).map((slug) => ({ slug }));
@@ -61,6 +62,9 @@ export default async function ServiceDetailPage({
   }
   if (slug === "ecommerce-automation") {
     return <EcommerceAutomationView />;
+  }
+  if (slug === "restaurant-automation") {
+    return <RestaurantAutomationView />;
   }
   const service = SERVICE_DETAILS[slug];
   if (!service) notFound();
