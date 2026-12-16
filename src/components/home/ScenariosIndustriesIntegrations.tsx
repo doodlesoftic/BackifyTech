@@ -102,6 +102,16 @@ const INDUSTRY_CARDS = [
     icon: Store,
     desc: "Recover abandoned carts, share order updates and bring buyers back.",
     points: ["Cart reminders", "Order tracking", "COD to prepaid"],
+    chat: {
+      brand: "VerveCart",
+      initials: "VC",
+      tag: "Cart Reminder",
+      title: "Linen Kurta Set",
+      subtitle: "Size M • Ready to ship",
+      greeting: "Hey Aarav,",
+      body: "Your items are still reserved. Tap below to finish checkout or ask our team about sizing.",
+      cta: "Complete Checkout",
+    },
   },
   {
     name: "Restaurants & Cafes",
@@ -109,6 +119,16 @@ const INDUSTRY_CARDS = [
     icon: Utensils,
     desc: "Take table requests, share menus and invite regulars back.",
     points: ["Table bookings", "Menu on request", "Quiet-day offers"],
+    chat: {
+      brand: "BistroNine",
+      initials: "BN",
+      tag: "Table Booking",
+      title: "Table for 2 • 8:00 PM",
+      subtitle: "Indoor seating • Tomorrow",
+      greeting: "Hi Meera,",
+      body: "Your table request is ready! Tap below to confirm your reservation or view today's specials.",
+      cta: "Confirm Table",
+    },
   },
   {
     name: "Healthcare",
@@ -116,6 +136,16 @@ const INDUSTRY_CARDS = [
     icon: Stethoscope,
     desc: "Manage appointment requests, reminders and patient follow-ups.",
     points: ["Slot rescheduling", "Visit reminders", "Consent-first"],
+    chat: {
+      brand: "AuraClinic",
+      initials: "AC",
+      tag: "Visit Reminder",
+      title: "Dr. Mehta • 10:30 AM",
+      subtitle: "Thursday • Room 4",
+      greeting: "Hello Rohan,",
+      body: "Reminder for your upcoming clinic visit. Need to pick another time? Tap below without calling.",
+      cta: "Reschedule Slot",
+    },
   },
   {
     name: "Salons & Spas",
@@ -123,6 +153,16 @@ const INDUSTRY_CARDS = [
     icon: Scissors,
     desc: "Let clients request slots, get reminders and hear about packages.",
     points: ["Slot requests", "Aftercare tips", "Rebooking nudge"],
+    chat: {
+      brand: "ZenithSpa",
+      initials: "ZS",
+      tag: "Slot Request",
+      title: "Hair Spa • Sat 4:00 PM",
+      subtitle: "Stylist: Riya • 45 mins",
+      greeting: "Hi Ananya,",
+      body: "Your Saturday slot is held for 15 minutes. Tap below to lock it in.",
+      cta: "Confirm Booking",
+    },
   },
   {
     name: "Events & Exhibitions",
@@ -130,6 +170,16 @@ const INDUSTRY_CARDS = [
     icon: CalendarDays,
     desc: "Capture stall visitors with QR codes and follow up after the event.",
     points: ["QR lead capture", "Brochure in chat", "Post-event call"],
+    chat: {
+      brand: "CraftExpo",
+      initials: "CE",
+      tag: "Stall Follow-up",
+      title: "2026 Product Catalogue",
+      subtitle: "PDF Brochure • 2.4 MB",
+      greeting: "Thanks for visiting!",
+      body: "Here is the catalogue you scanned at Stall B12. Want to book a quick call next week?",
+      cta: "Download Brochure",
+    },
   },
   {
     name: "Agencies",
@@ -137,73 +187,112 @@ const INDUSTRY_CARDS = [
     icon: Briefcase,
     desc: "Offer WhatsApp, chatbot and automation projects under your brand.",
     points: ["White-label delivery", "Chatbot builds", "CRM integrations"],
+    chat: {
+      brand: "PulseDigital",
+      initials: "PD",
+      tag: "Client Handover",
+      title: "New Lead Qualified",
+      subtitle: "Client: NovaRetail",
+      greeting: "Team update,",
+      body: "30+ enquiries captured from today's Click-to-WhatsApp campaign. View details in the inbox.",
+      cta: "Open Shared Inbox",
+    },
   },
 ];
 
 export function IndustriesSection() {
   const { industries } = HOME_CONTENT;
+  const [activeIdx, setActiveIdx] = React.useState(0);
+
+  React.useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % INDUSTRY_CARDS.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
+
+  const activeInd = INDUSTRY_CARDS[activeIdx];
+  const ActiveIcon = activeInd.icon;
 
   return (
-    <section className="bg-[#0B1B2E] py-16 lg:py-28 text-white">
+    <section className="bg-white py-16 lg:py-28 text-[#0B1B2E]">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div>
-          <span className="text-sm font-bold text-[#29D7A3]">
+          <span className="text-sm font-bold text-[#0F7A5A]">
             {industries.number} INDUSTRIES
           </span>
-          <h2 className="mt-2 max-w-2xl text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-tight text-white">
+          <h2 className="mt-2 max-w-2xl text-[clamp(30px,4vw,46px)] font-bold leading-tight tracking-tight text-[#0B1B2E]">
             Journeys shaped around how your customers buy
           </h2>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Column: Live E-Commerce WhatsApp Chat UI (Image 2 style) */}
-          <div className="lg:col-span-4 flex flex-col justify-center rounded-2xl border border-white/10 bg-white/5 p-5">
-            <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[28px] border-4 border-slate-700 bg-[#ECE5DD] shadow-2xl">
-              {/* Phone Top Bar */}
+          {/* Left Column: Crisp White-Stage Phone Mockup with Dynamic Industry Templates */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center rounded-2xl border border-[#E6ECF2] bg-[#F6F8FA] p-6">
+            <div className="w-full max-w-[330px] overflow-hidden rounded-[36px] border-[6px] border-[#0B1B2E] bg-[#ECE5DD] shadow-[0_24px_60px_rgba(11,27,46,0.16)]">
+              {/* Phone Notch */}
+              <div className="flex justify-center bg-[#075E54] pt-2">
+                <div className="h-3.5 w-20 rounded-full bg-[#0B1B2E]" />
+              </div>
+
+              {/* WhatsApp Header */}
               <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#29D7A3] text-xs font-bold text-[#0B1B2E]">
-                    VC
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#29D7A3] text-xs font-bold text-[#0B1B2E]">
+                    {activeInd.chat.initials}
                   </div>
                   <div>
                     <p className="text-xs font-bold flex items-center gap-1">
-                      VerveCart <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#29D7A3]" />
+                      {activeInd.chat.brand}{" "}
+                      <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#29D7A3]" />
                     </p>
                     <p className="text-[10px] text-white/80">Online</p>
                   </div>
                 </div>
-                <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-medium">
+                <span className="rounded bg-white/15 px-2 py-0.5 text-[9px] font-medium">
                   Sample data
                 </span>
               </div>
 
               {/* Chat Body */}
-              <div className="p-3.5 space-y-2.5">
-                <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+              <div className="min-h-[300px] p-4 flex flex-col justify-between space-y-3">
+                <div className="overflow-hidden rounded-2xl bg-white shadow-sm border border-[#E6ECF2]">
                   <div className="flex h-24 items-center justify-between bg-gradient-to-r from-[#EEFBF7] to-[#EFF8FE] px-4">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F7A5A]">
-                        Cart Reminder
+                        {activeInd.chat.tag}
                       </p>
                       <p className="mt-0.5 text-sm font-bold text-[#0B1B2E]">
-                        Linen Kurta Set
+                        {activeInd.chat.title}
                       </p>
-                      <p className="text-xs text-[#4A5A6E]">Size M &bull; Ready to ship</p>
+                      <p className="text-xs text-[#4A5A6E]">
+                        {activeInd.chat.subtitle}
+                      </p>
                     </div>
-                    <Store className="h-9 w-9 text-[#0F7A5A]/70" />
+                    <ActiveIcon className="h-9 w-9 text-[#0F7A5A]/80 shrink-0" />
                   </div>
-                  <div className="p-3 text-xs text-[#0B1B2E] space-y-1.5">
-                    <p className="font-semibold">Hey Aarav,</p>
+                  <div className="p-3.5 text-xs text-[#0B1B2E] space-y-1.5">
+                    <p className="font-semibold">{activeInd.chat.greeting}</p>
                     <p className="text-[#4A5A6E] leading-relaxed">
-                      Your items are still reserved. Tap below to finish checkout or ask our team about sizing.
+                      {activeInd.chat.body}
                     </p>
                   </div>
                   <div className="border-t border-[#E6ECF2] px-3 py-2.5 text-center">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B6FB5]">
                       <ExternalLink className="h-3.5 w-3.5" />
-                      Complete Checkout
+                      {activeInd.chat.cta}
                     </span>
                   </div>
+                </div>
+
+                {/* Bottom Input Bar */}
+                <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[11px] text-[#4A5A6E] shadow-xs">
+                  <span>Type a message...</span>
                 </div>
               </div>
             </div>
@@ -211,30 +300,42 @@ export function IndustriesSection() {
 
           {/* Right Columns: 6 Industry Cards */}
           <div className="lg:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {INDUSTRY_CARDS.map((ind) => {
+            {INDUSTRY_CARDS.map((ind, idx) => {
               const Icon = ind.icon;
+              const isActive = idx === activeIdx;
               return (
                 <Link
                   key={ind.name}
                   href={ind.href}
-                  className="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-5 transition-all hover:border-[#29D7A3] hover:bg-white/[0.08]"
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`group flex flex-col justify-between rounded-2xl border p-5 transition-all ${
+                    isActive
+                      ? "border-[#29D7A3] bg-[#EEFBF7]/50 shadow-[0_12px_32px_rgba(11,27,46,0.06)]"
+                      : "border-[#E6ECF2] bg-white hover:border-[#29D7A3]"
+                  }`}
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-[#29D7A3]">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                        isActive
+                          ? "border-[#29D7A3] bg-[#29D7A3] text-[#0B1B2E]"
+                          : "border-[#E6ECF2] bg-[#F6F8FA] text-[#0F7A5A]"
+                      }`}
+                    >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-4 text-base font-bold text-white">
+                    <h3 className="mt-4 text-base font-bold text-[#0B1B2E]">
                       {ind.name}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                    <p className="mt-2 text-xs leading-relaxed text-[#4A5A6E]">
                       {ind.desc}
                     </p>
                   </div>
 
-                  <ul className="mt-5 space-y-1.5 border-t border-white/10 pt-4 text-xs text-slate-300">
+                  <ul className="mt-5 space-y-1.5 border-t border-[#E6ECF2] pt-4 text-xs text-[#4A5A6E]">
                     {ind.points.map((pt) => (
                       <li key={pt} className="flex items-center gap-2">
-                        <span className="text-[#29D7A3] font-bold">+</span>
+                        <span className="text-[#0F7A5A] font-bold">+</span>
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -246,13 +347,13 @@ export function IndustriesSection() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
-          <p className="max-w-md text-sm text-slate-300">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#E6ECF2] pt-8 sm:flex-row sm:items-center">
+          <p className="max-w-md text-sm text-[#4A5A6E]">
             BackifyTech powers consent-first messaging journeys across retail, clinics, hospitality, events and agencies.
           </p>
           <Link
             href="/industries"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-gradient-to-r from-[#29D7A3] to-[#4FAEF0] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0B1B2E] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#29D7A3] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0B1B2E] transition-colors hover:bg-[#22c493]"
           >
             <span>Learn more about our industries</span>
             <ArrowRight className="h-4 w-4" />
